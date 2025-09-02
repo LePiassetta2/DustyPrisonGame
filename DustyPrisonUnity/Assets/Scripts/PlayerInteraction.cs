@@ -14,7 +14,10 @@ public class PlayerInteraction : MonoBehaviour
 
         // Direção do raio: para frente da câmera
     private Vector3 direcao;
-    private bool canDebug = false;
+
+    public UIManager uiManager;
+
+    private bool dot = false;
 
     void Start()
     {
@@ -39,18 +42,22 @@ public class PlayerInteraction : MonoBehaviour
     }
     void Interact()
     {
+        bool dotAtivo = false;
         if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia))
         {   
                 if (hit.collider.CompareTag("Poster"))
                 {
-                    if(canDebug == false)
-                    {
-                        Debug.Log("Acertou: " + hit.collider.name);
-                    }
-                        canDebug = true;
-                }else{
-                    canDebug = false;
+                    //Debug.Log("Acertou: " + hit.collider.name);
+                    uiManager.SetGreenDot(true);
+                    dotAtivo = true;
                 }
+                
+        }
+
+        if (dot != dotAtivo)
+        {
+            uiManager.SetGreenDot(dotAtivo);
+            dot = dotAtivo;
         }
     }
 }
