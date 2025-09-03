@@ -825,7 +825,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 960045849}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.67, z: 0.49}
+  m_LocalPosition: {x: 0, y: 0.734, z: 0.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1276,8 +1276,9 @@ GameObject:
   - component: {fileID: 1527555757}
   - component: {fileID: 1527555756}
   - component: {fileID: 1527555755}
+  - component: {fileID: 1527555759}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Poster
   m_TagString: Poster
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1354,13 +1355,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1527555754}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16.8136, y: 2, z: 2.229}
-  m_LocalScale: {x: 0.00480732, y: 1, z: 1}
+  m_LocalPosition: {x: -16.7202, y: 1.6117, z: 1.8414}
+  m_LocalScale: {x: 0.20869207, y: 0.22340603, z: 0.22470105}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1527555759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527555754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 329a2c8af79687144bf2ee89ec146798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 11400000, guid: 105d74b05fcfb9c46b8b519927983cc3, type: 2}
+  isMoving: 0
 --- !u!1 &1616546472
 GameObject:
   m_ObjectHideFlags: 0
@@ -1639,6 +1654,38 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 9dd5cf8b-d379-4c7c-a3fc-1646eed2f1f1
     m_ActionName: Player/New action
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1836087158}
+        m_TargetAssemblyTypeName: PlayerInteraction, Assembly-CSharp
+        m_MethodName: OnPickUpEvent
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 38ac6b4b-86b5-44fc-9cbe-eba86daa43c4
+    m_ActionName: Player/PickUp[/Mouse/leftButton]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1836087158}
+        m_TargetAssemblyTypeName: PlayerInteraction, Assembly-CSharp
+        m_MethodName: OnDropEvent
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 81afb43d-9611-4b66-8da4-f5020f401125
+    m_ActionName: Player/Drop[/Mouse/rightButton]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -1690,4 +1737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   myCam: {fileID: 963194227}
   distancia: 10
+  moveSpeed: 5
+  rotateSpeed: 5
+  objectViewer: {fileID: 960045849}
   uiManager: {fileID: 18898576}
