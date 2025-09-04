@@ -16,16 +16,10 @@ public class PlayerInteraction : MonoBehaviour
     private GameObject heldObject;
     private RaycastHit currentHit;
     private bool dot = false;
+    private bool interacting = false;
 
     private Vector3 origem;
     private Vector3 direcao;
-
-    // Guardar transform original do objeto
-    private Vector3 originalPosition;
-    private Quaternion originalRotation;
-
-    // Controle do estado
-    private bool returning = false; // se o objeto está voltando
 
     void Start()
     {
@@ -42,7 +36,7 @@ public class PlayerInteraction : MonoBehaviour
 
         Interact();
 
-        if (heldObject != null && !returning)
+        if (heldObject != null)
         {
             // Move até o objectViewer
             heldObject.transform.position = Vector3.Lerp(
@@ -51,36 +45,13 @@ public class PlayerInteraction : MonoBehaviour
                 Time.deltaTime * moveSpeed
             );
 
+            // Rotação fixa +90° no eixo Y
+            Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
             heldObject.transform.rotation = Quaternion.Slerp(
                 heldObject.transform.rotation,
-                objectViewer.transform.rotation,
+                targetRotation,
                 Time.deltaTime * rotateSpeed
             );
-        }
-        else if (heldObject != null && returning)
-        {
-            // Volta para a posição original
-            heldObject.transform.position = Vector3.Lerp(
-                heldObject.transform.position,
-                originalPosition,
-                Time.deltaTime * moveSpeed
-            );
-
-            heldObject.transform.rotation = Quaternion.Slerp(
-                heldObject.transform.rotation,
-                originalRotation,
-                Time.deltaTime * rotateSpeed
-            );
-
-            // Checa se já chegou perto do original
-            if (Vector3.Distance(heldObject.transform.position, originalPosition) < 0.01f &&
-                Quaternion.Angle(heldObject.transform.rotation, originalRotation) < 1f)
-            {
-                heldObject.transform.position = originalPosition;
-                heldObject.transform.rotation = originalRotation;
-                heldObject = null; // solta de vez
-                returning = false;
-            }
         }
     }
 
@@ -92,7 +63,8 @@ public class PlayerInteraction : MonoBehaviour
         {
             currentHit = hit;
 
-            if (hit.collider.CompareTag("Poster"))
+            // Checa se o objeto tem o script Interactables
+            if (hit.collider.GetComponent<Interactables>() != null)
             {
                 uiManager.SetGreenDot(true);
                 dotAtivo = true;
@@ -114,25 +86,51 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (!context.performed) return;
 
-
-
-        // Se o raycast acertou um Poster
-        if (currentHit.collider != null && currentHit.collider.CompareTag("Poster"))
+        if (!interacting && currentHit.collider != null)
         {
-            heldObject = currentHit.collider.gameObject;
+            Interactables interactable = currentHit.collider.GetComponent<Interactables>();
+            if (interactable != null)
+            {
+                heldObject = currentHit.collider.gameObject;
+                interacting = true;
 
-            // Salva a posição e rotação originais
-            originalPosition = heldObject.transform.position;
-            originalRotation = heldObject.transform.rotation;
+                // 🔹 Desativa física
+                Rigidbody rb = heldObject.GetComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
+                }
+
+                // 🔹 Desativa collider
+                Collider objCollider = heldObject.GetComponent<Collider>();
+                if (objCollider != null)
+                    objCollider.enabled = false;
+            }
         }
     }
+
     public void OnDropEvent(InputAction.CallbackContext context)
     {
-                // Se já tem objeto segurado -> solta e volta
-        if (heldObject != null && !returning)
+        if (!context.performed) return;
+
+        if (heldObject != null)
         {
-            returning = true; // começa a animação de volta
-            return;
+            // 🔹 Reativa física
+            Rigidbody rb = heldObject.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                rb.isKinematic = false;
+                rb.useGravity = true;
+            }
+
+            // 🔹 Reativa collider
+            Collider objCollider = heldObject.GetComponent<Collider>();
+            if (objCollider != null)
+                objCollider.enabled = true;
+
+            heldObject = null;
+            interacting = false;
         }
     }
 }
