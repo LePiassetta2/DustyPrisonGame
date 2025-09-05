@@ -15,6 +15,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private GameObject heldObject;
     private RaycastHit currentHit;
+    private Outline lastOutline;
     private bool dot = false;
     private bool interacting = false;
 
@@ -57,30 +58,69 @@ public class PlayerInteraction : MonoBehaviour
 
     void Interact()
     {
-        bool dotAtivo = false;
+    bool dotAtivo = false;
 
-        if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia))
+    if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia))
+    {
+        currentHit = hit;
+
+        Interactables interact = hit.collider.GetComponent<Interactables>();
+
+        if (interact != null)
         {
-            currentHit = hit;
+            dotAtivo = true;
 
-            // Checa se o objeto tem o script Interactables
-            if (hit.collider.GetComponent<Interactables>() != null)
+            // Pega ou cria outline
+            Outline outline = hit.collider.GetComponent<Outline>();
+            if (outline == null)
             {
-                uiManager.SetGreenDot(true);
-                dotAtivo = true;
+                outline = hit.collider.gameObject.AddComponent<Outline>();
+                outline.OutlineColor = Color.green;
+                outline.OutlineWidth = 10.0f;
             }
+            if (heldObject != null)
+            {
+                outline.OutlineColor = Color.red;
+            } else{outline.OutlineColor = Color.green;}
+            
+
+            outline.enabled = true;
+
+            // Se mudou de objeto, desliga o anterior
+            if (lastOutline != null && lastOutline != outline)
+                lastOutline.enabled = false;
+
+            lastOutline = outline;
         }
         else
         {
-            currentHit = default;
-        }
-
-        if (dot != dotAtivo)
-        {
-            uiManager.SetGreenDot(dotAtivo);
-            dot = dotAtivo;
+            // Se olhou pra algo sem Interactables
+            if (lastOutline != null)
+            {
+                lastOutline.enabled = false;
+                lastOutline = null;
+            }
         }
     }
+    else
+    {
+        currentHit = default;
+
+        // Se não bateu em nada, desliga o último
+        if (lastOutline != null)
+        {
+            lastOutline.enabled = false;
+            lastOutline = null;
+        }
+    }
+
+    // Atualiza o ponto verde na UI apenas se mudar de estado
+    if (dot != dotAtivo)
+    {
+        uiManager.SetGreenDot(dotAtivo);
+        dot = dotAtivo;
+    }
+}
 
     public void OnPickUpEvent(InputAction.CallbackContext context)
     {
@@ -129,6 +169,18 @@ public class PlayerInteraction : MonoBehaviour
             if (objCollider != null)
                 objCollider.enabled = true;
 
+            heldObject = null;
+            interacting = false;
+        }
+    }
+    public void OnEquipEvent(InputAction.CallbackContext context)
+    {
+        if(heldObject != null)
+        {
+            Inventory.inventoryItems.Add(heldObject.name);
+            Destroy(heldObject);
+
+            // Limpa a referência para poder pegar novos itens
             heldObject = null;
             interacting = false;
         }
