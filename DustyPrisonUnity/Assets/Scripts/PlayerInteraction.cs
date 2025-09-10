@@ -12,6 +12,7 @@ public class PlayerInteraction : MonoBehaviour
 
     public GameObject objectViewer;
     public UIManager uiManager;
+    [SerializeField] private GameObject objetoParaDesativar;
 
     private GameObject heldObject;
     private RaycastHit currentHit;
@@ -183,6 +184,14 @@ public class PlayerInteraction : MonoBehaviour
             // Limpa a referência para poder pegar novos itens
             heldObject = null;
             interacting = false;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Toilet") && CompareTag("Metal"))
+        {
+            objetoParaDesativar.SetActive(false);
         }
     }
 }
