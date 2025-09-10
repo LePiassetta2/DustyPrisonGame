@@ -5,7 +5,8 @@ using TMPro;
 
 public class ToiletInteraction : MonoBehaviour
 {
-   [SerializeField] private GameObject objetoParaDesativar; 
+   [SerializeField] private GameObject objetoParaDesativar;
+   [SerializeField] private GameObject objetoParaAtivar; 
    [SerializeField] public GameObject timerEncanador;
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private float tempoInicial = 5f; // tempo em segundos
@@ -40,6 +41,7 @@ public class ToiletInteraction : MonoBehaviour
         if (collision.gameObject.CompareTag("Toilet") && CompareTag("Metal"))
         {
             objetoParaDesativar.SetActive(false);
+            objetoParaAtivar.SetActive(true);
             timerEncanador.SetActive(true);
             tempoRestante = tempoInicial;
             rodando = true;

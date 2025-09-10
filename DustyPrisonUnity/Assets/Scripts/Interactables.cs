@@ -5,7 +5,6 @@ using UnityEngine.Events;
 
 public class Interactables : MonoBehaviour
 {
-    public Item item;
 
     [HideInInspector]
     public bool isMoving;
