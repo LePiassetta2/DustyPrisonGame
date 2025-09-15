@@ -13,12 +13,13 @@ public class ToiletInteraction : MonoBehaviour
 
     private float tempoRestante;
     private bool rodando = false;
+    private bool finish;
 
     private void Update()
     {
         if (rodando)
         {
-            if (tempoRestante >= 0)
+            if (tempoRestante >= 1)
             {
                 tempoRestante -= Time.deltaTime;
 
@@ -30,9 +31,9 @@ public class ToiletInteraction : MonoBehaviour
             {
                 timerText.text = "00:00";
                 timerEncanador.SetActive(false);
-                tempoRestante = 0;
                 rodando = false;
             }
+            
         }
     }
 
