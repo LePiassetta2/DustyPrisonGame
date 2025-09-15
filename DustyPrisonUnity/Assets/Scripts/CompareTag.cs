@@ -6,8 +6,10 @@ public class CompareTag : MonoBehaviour
 {
     public GameObject wetIcon;
 
+
     void Start()
     {
+       
         
     }
 
@@ -22,12 +24,17 @@ public class CompareTag : MonoBehaviour
         {
             wetIcon.SetActive(true);
         }
-        else
+        
+    }
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
         {
             wetIcon.SetActive(false);
-
         }
+        
     }
+    
    
     
 }
