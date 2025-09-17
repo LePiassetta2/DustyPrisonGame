@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+
 public class ToiletInteraction : MonoBehaviour
 {
    [SerializeField] private GameObject fixedToilet;
@@ -11,12 +12,17 @@ public class ToiletInteraction : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private float tempoInicial = 5f; // tempo em segundos
 
+    public NpcMove encanador;
+
     private float tempoRestante;
     private bool rodando = false;
     private bool finish;
 
+
     private void Update()
     {
+        
+
         if (rodando)
         {
             if (tempoRestante >= 1)
@@ -32,6 +38,9 @@ public class ToiletInteraction : MonoBehaviour
                 timerText.text = "00:00";
                 timerEncanador.SetActive(false);
                 rodando = false;
+                
+                encanador.IdaEncanador();
+
             }
             
         }

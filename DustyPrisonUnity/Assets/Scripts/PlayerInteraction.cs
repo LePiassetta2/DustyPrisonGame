@@ -7,11 +7,13 @@ public class PlayerInteraction : MonoBehaviour
 {
     [SerializeField] private Camera myCam;
     [SerializeField] private float distancia = 10f;
-    [SerializeField] private float moveSpeed = 1f;
+    [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float rotateSpeed = 5f;
 
     public GameObject objectViewer;
     public UIManager uiManager;
+
+
     private GameObject heldObject;
     private RaycastHit currentHit;
     private Outline lastOutline;
@@ -29,7 +31,7 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    void FixedUpdate()
+    void Update()
     {
         origem = myCam.transform.position;
         direcao = myCam.transform.forward;
@@ -46,24 +48,12 @@ public class PlayerInteraction : MonoBehaviour
             );
 
             // Rotação fixa +90° no eixo Y
-            if (heldObject.CompareTag("Mattress"))
-            {
-                Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 0, 0);
-                heldObject.transform.rotation = Quaternion.Slerp(
-                    heldObject.transform.rotation,
-                    targetRotation,
-                    Time.deltaTime * rotateSpeed
-                );
-            }
-            else
-            {
-                Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
-                heldObject.transform.rotation = Quaternion.Slerp(
-                    heldObject.transform.rotation,
-                    targetRotation,
-                    Time.deltaTime * rotateSpeed
-                );
-            }
+            Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
+            heldObject.transform.rotation = Quaternion.Slerp(
+                heldObject.transform.rotation,
+                targetRotation,
+                Time.deltaTime * rotateSpeed
+            );
         }
     }
 
@@ -149,6 +139,7 @@ public class PlayerInteraction : MonoBehaviour
                 Rigidbody rb = heldObject.GetComponent<Rigidbody>();
                 if (rb != null)
                 {
+                    rb.isKinematic = true;
                     rb.useGravity = false;
                 }
 
@@ -170,6 +161,7 @@ public class PlayerInteraction : MonoBehaviour
             Rigidbody rb = heldObject.GetComponent<Rigidbody>();
             if (rb != null)
             {
+                rb.isKinematic = false;
                 rb.useGravity = true;
             }
 
@@ -192,13 +184,6 @@ public class PlayerInteraction : MonoBehaviour
             // Limpa a referência para poder pegar novos itens
             heldObject = null;
             interacting = false;
-        }
-    }
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Toilet") && CompareTag("Metal"))
-        {
-            
         }
     }
 
