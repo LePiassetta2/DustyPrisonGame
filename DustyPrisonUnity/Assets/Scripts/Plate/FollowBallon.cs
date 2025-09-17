@@ -2,18 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IsWetBallon : MonoBehaviour
+public class FollowBallon : MonoBehaviour
 {
     private Transform cam;
-    private Rigidbody rb;
 
     void Start()
     {
         cam = Camera.main.transform;
-        rb = GetComponent<Rigidbody>();
-
-        // Congela a posição no eixo Z
-        rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     }
 
     void LateUpdate()

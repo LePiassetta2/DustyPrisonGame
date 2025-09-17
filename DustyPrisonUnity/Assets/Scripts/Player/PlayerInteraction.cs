@@ -174,7 +174,7 @@ public class PlayerInteraction : MonoBehaviour
             interacting = false;
         }
     }
-    public void OnEquipEvent(InputAction.CallbackContext context)
+   public void OnEquipEvent(InputAction.CallbackContext context)
     {
         if(heldObject != null)
         {
