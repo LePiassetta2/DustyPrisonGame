@@ -15,6 +15,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] private Transform handSlot;
 
     private GameObject currentItem;
+    private bool isHanding = false;
 
     void Update()
     {
@@ -35,50 +36,59 @@ public class Inventory : MonoBehaviour
 
     // Chamado pelo Input System
     public void OnHandlingEvent(InputAction.CallbackContext context)
+{
+    if (!context.performed) return;
+
+    string keyPressed = context.control.name;
+    GameObject prefab = null;
+
+    if (keyPressed == "1" && inventoryItems.Contains("Poster"))
+        prefab = poster;
+    else if (keyPressed == "2" && inventoryItems.Contains("BedBar"))
+        prefab = bedBar;
+
+    if (prefab == null) return;
+
+  
+    if (isHanding)
     {
-        if (!context.performed) return;
+        DropItem();
+    }
+    
+    else
+    {
+        EquipItem(prefab);
+    }
+}
 
-        string keyPressed = context.control.name;
-        GameObject prefab = null;
+private void DropItem()
+{
+    if (currentItem != null)
+    {
+        currentItem.SetActive(false);
+        Destroy(currentItem); 
+        currentItem = null;
+    }
+    isHanding = false;
+}
 
-        // Decide qual prefab instanciar
-        if (keyPressed == "1" && inventoryItems.Contains("Poster"))
-        {
-            prefab = poster;
-        }
-        else if (keyPressed == "2" && inventoryItems.Contains("bedBar"))
-        {
-            prefab = bedBar;
-        }
+private void EquipItem(GameObject prefab)
+{
+    
+    if (currentItem != null)
+        Destroy(currentItem);
 
-        if (prefab != null)
-        {
-            EquipItem(prefab);
-        }
+    currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation, handSlot);
+    currentItem.transform.localPosition = Vector3.zero;
+    currentItem.transform.localRotation = Quaternion.identity;
+
+    Rigidbody rb = currentItem.GetComponent<Rigidbody>();
+    if (rb != null)
+    {
+        
+        rb.detectCollisions = false;
     }
 
-    // Instancia item na mão
-    private void EquipItem(GameObject prefab)
-    {
-        // Destroi item atual, se existir
-        if (currentItem != null)
-        {
-            Destroy(currentItem);
-        }
-
-        // Instancia novo item como filho do handSlot
-        currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation, handSlot);
-
-        // Zera posição/rotação local pra alinhar ao slot
-        currentItem.transform.localPosition = Vector3.zero;
-        currentItem.transform.localRotation = Quaternion.identity;
-
-        // Remove física (se existir)
-        Rigidbody rb = currentItem.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = true;
-            rb.detectCollisions = false;
-        }
-    }
+    isHanding = true;
+}   
 }

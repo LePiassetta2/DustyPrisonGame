@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 9144160048411076388}
   - component: {fileID: 9144160048411076411}
   - component: {fileID: 9144160048411076410}
+  - component: {fileID: 4862918589786299612}
   m_Layer: 0
   m_Name: Poster
   m_TagString: Poster
@@ -142,3 +143,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isMoving: 0
+--- !u!114 &4862918589786299612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9144160048411076385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 792ee702296db384080b5fd86c357d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

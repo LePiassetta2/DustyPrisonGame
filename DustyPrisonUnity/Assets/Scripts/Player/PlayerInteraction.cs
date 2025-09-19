@@ -179,7 +179,7 @@ public class PlayerInteraction : MonoBehaviour
     }
    public void OnEquipEvent(InputAction.CallbackContext context)
     {
-        if(heldObject != null)
+        if(heldObject != null && heldObject.GetComponent<Equippable>() != null)
         {
             Inventory.inventoryItems.Add(heldObject.name);
             Destroy(heldObject);

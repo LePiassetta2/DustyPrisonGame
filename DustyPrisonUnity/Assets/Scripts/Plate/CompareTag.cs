@@ -12,7 +12,7 @@ public class CompareTag : MonoBehaviour
 
     void Start()
     {
-       canProgress = true;
+       
         
     }
     void wetCheck()
@@ -30,12 +30,16 @@ public class CompareTag : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && canProgress == true)
+        if (other.CompareTag("Player") && canProgress)
         {
-          wetIcon.SetActive(true);
+  
           progressBar.SetActive(true);
         }
-        if (other.CompareTag("Plate"))
+        else if (other.CompareTag("Player") && canProgress == false)
+        {
+          wetIcon.SetActive(true);
+        }    
+        if (other.CompareTag("Sun"))
         {
           wetIcon.SetActive(false);
           canProgress = true;
