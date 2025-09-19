@@ -9,6 +9,8 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private float distancia = 10f;
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float rotateSpeed = 5f;
+    [SerializeField] private GameObject cellphone;
+    [SerializeField] private Look lookScript;
 
     public GameObject objectViewer;
     public UIManager uiManager;
@@ -19,6 +21,7 @@ public class PlayerInteraction : MonoBehaviour
     private Outline lastOutline;
     private bool dot = false;
     private bool interacting = false;
+    private bool celularAtivo;
 
     private Vector3 origem;
     private Vector3 direcao;
@@ -185,6 +188,30 @@ public class PlayerInteraction : MonoBehaviour
             heldObject = null;
             interacting = false;
         }
+    }
+    
+    public void OnCellphoneEvent(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+    {
+        celularAtivo = !celularAtivo;
+
+        // Ativa/desativa celular
+        cellphone.SetActive(celularAtivo);
+
+        // Ativa/desativa o script de câmera
+        lookScript.enabled = !celularAtivo;
+
+        // Trava/destrava o cursor
+        if (celularAtivo)
+        {
+            Cursor.lockState = CursorLockMode.None;   // libera o cursor
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked; // trava o cursor no centro
+        }
+    }
     }
 
 }
