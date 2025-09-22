@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 
 public class PhoneManager : MonoBehaviour
 {
+     public static List<string> haveCellPhone = new List<string>();
+
     [Header("Key Code Fields")]
     [SerializeField] private string phonePasscode;
     [SerializeField] private string wrongPasscodeMessage = "ERORR";
@@ -26,6 +28,9 @@ public class PhoneManager : MonoBehaviour
     [SerializeField] private GameObject telephoneScreen;
     [SerializeField] private GameObject mainScreen;
     [SerializeField] private GameObject cellphone;
+
+    private bool celularAtivo = false;
+    [SerializeField] private Look look; 
 
     void Start()
     {
@@ -73,7 +78,26 @@ public class PhoneManager : MonoBehaviour
     
     public void OncCellphoneEvent(InputAction.CallbackContext context)
     {
-        Debug.Log("cellphone action performed");
-        cellphone.SetActive(!cellphone.activeSelf); // alterna entre ligado/desligado
+        if(haveCellPhone.Contains("Celular") && context.performed)
+        {
+            celularAtivo = !celularAtivo;
+
+            if (celularAtivo)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                cellphone.SetActive(true);
+                look.enabled = false;
+               
+            }
+            else
+            {
+                look.enabled = true;
+                Cursor.lockState = CursorLockMode.Locked;
+                cellphone.SetActive(false);
+                
+
+            }
+        }
+        
     }
 }

@@ -19,18 +19,16 @@ public class NpcMove : MonoBehaviour
         if (alvo != null)
         {
             agente.SetDestination(alvo.position);
+            print("meu destino é concertar a privada");
         }
     }
 
     // chamado quando o vaso é consertado
-    public void ConsertoFinalizado()
+    public void VoltaEncanador()
     {
-        // troca o alvo
-        if (voltarAlvo != null)
-        {
-            alvo = voltarAlvo;
-            agente.SetDestination(alvo.position);
-        }
-
+        agente.SetDestination(voltarAlvo.position);
+        print("meu destino é o meu lugar original");
+    
     }
+
 }

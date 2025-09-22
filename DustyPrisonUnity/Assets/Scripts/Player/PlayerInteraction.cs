@@ -83,7 +83,7 @@ public class PlayerInteraction : MonoBehaviour
                 if (outline == null)
                 {
                     outline = hit.collider.gameObject.AddComponent<Outline>();
-                    outline.OutlineWidth = 10.0f;
+                    outline.OutlineWidth = 2f;
                 }
 
                 // Cor do outline dependendo do estado
@@ -181,6 +181,7 @@ public class PlayerInteraction : MonoBehaviour
         if (heldObject != null && heldObject.GetComponent<Equippable>() != null)
         {
             Inventory.inventoryItems.Add(heldObject.name);
+            PhoneManager.haveCellPhone.Add(heldObject.name);
             Destroy(heldObject);
 
             heldObject = null;
@@ -188,15 +189,4 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    public void OnCellphoneEvent(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            celularAtivo = !celularAtivo;
-
-            cellphone.SetActive(celularAtivo);
-            lookScript.enabled = !celularAtivo;
-            Cursor.lockState = celularAtivo ? CursorLockMode.None : CursorLockMode.Locked;
-        }
-    }
 }
