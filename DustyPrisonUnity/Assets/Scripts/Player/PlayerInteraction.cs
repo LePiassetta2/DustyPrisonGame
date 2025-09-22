@@ -15,7 +15,6 @@ public class PlayerInteraction : MonoBehaviour
     public GameObject objectViewer;
     public UIManager uiManager;
 
-
     private GameObject heldObject;
     private RaycastHit currentHit;
     private Outline lastOutline;
@@ -43,88 +42,87 @@ public class PlayerInteraction : MonoBehaviour
 
         if (heldObject != null)
         {
-            // Move até o objectViewer
-            heldObject.transform.position = Vector3.Lerp(
-                heldObject.transform.position,
-                objectViewer.transform.position,
-                Time.deltaTime * moveSpeed
-            );
+            // Só move se o objeto for grabable
+            Interactables interactable = heldObject.GetComponent<Interactables>();
+            if (interactable != null && interactable.grabable)
+            {
+                // Move até o objectViewer
+                heldObject.transform.position = Vector3.Lerp(
+                    heldObject.transform.position,
+                    objectViewer.transform.position,
+                    Time.deltaTime * moveSpeed
+                );
 
-            // Rotação fixa +90° no eixo Y
-            Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
-            heldObject.transform.rotation = Quaternion.Slerp(
-                heldObject.transform.rotation,
-                targetRotation,
-                Time.deltaTime * rotateSpeed
-            );
+                // Rotação fixa +90° no eixo Y
+                Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
+                heldObject.transform.rotation = Quaternion.Slerp(
+                    heldObject.transform.rotation,
+                    targetRotation,
+                    Time.deltaTime * rotateSpeed
+                );
+            }
         }
     }
 
     void Interact()
     {
-    bool dotAtivo = false;
+        bool dotAtivo = false;
 
-    if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia))
-    {
-        currentHit = hit;
-
-        Interactables interact = hit.collider.GetComponent<Interactables>();
-
-        if (interact != null)
+        if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia))
         {
-            dotAtivo = true;
+            currentHit = hit;
 
-            // Pega ou cria outline
-            Outline outline = hit.collider.GetComponent<Outline>();
-            if (outline == null)
+            Interactables interact = hit.collider.GetComponent<Interactables>();
+
+            if (interact != null)
             {
-                outline = hit.collider.gameObject.AddComponent<Outline>();
-                outline.OutlineColor = Color.green;
-                outline.OutlineWidth = 10.0f;
+                dotAtivo = true;
+
+                // Pega ou cria outline
+                Outline outline = hit.collider.GetComponent<Outline>();
+                if (outline == null)
+                {
+                    outline = hit.collider.gameObject.AddComponent<Outline>();
+                    outline.OutlineWidth = 10.0f;
+                }
+
+                // Cor do outline dependendo do estado
+                outline.OutlineColor = heldObject != null ? Color.red : Color.green;
+                outline.enabled = true;
+
+                // Se mudou de objeto, desliga o anterior
+                if (lastOutline != null && lastOutline != outline)
+                    lastOutline.enabled = false;
+
+                lastOutline = outline;
             }
-            if (heldObject != null)
+            else
             {
-                outline.OutlineColor = Color.red;
-            } else{outline.OutlineColor = Color.green;}
-            
-
-            outline.enabled = true;
-
-            // Se mudou de objeto, desliga o anterior
-            if (lastOutline != null && lastOutline != outline)
-                lastOutline.enabled = false;
-
-            lastOutline = outline;
+                if (lastOutline != null)
+                {
+                    lastOutline.enabled = false;
+                    lastOutline = null;
+                }
+            }
         }
         else
         {
-            // Se olhou pra algo sem Interactables
+            currentHit = default;
+
             if (lastOutline != null)
             {
                 lastOutline.enabled = false;
                 lastOutline = null;
             }
         }
-    }
-    else
-    {
-        currentHit = default;
 
-        // Se não bateu em nada, desliga o último
-        if (lastOutline != null)
+        // Atualiza o ponto verde na UI apenas se houver Interactable
+        if (dot != dotAtivo)
         {
-            lastOutline.enabled = false;
-            lastOutline = null;
+            uiManager.SetGreenDot(dotAtivo);
+            dot = dotAtivo;
         }
     }
-
-    // Atualiza o ponto verde na UI apenas se mudar de estado
-    if (dot != dotAtivo)
-    {
-        uiManager.SetGreenDot(dotAtivo);
-        dot = dotAtivo;
-    }
-}
 
     public void OnPickUpEvent(InputAction.CallbackContext context)
     {
@@ -133,12 +131,14 @@ public class PlayerInteraction : MonoBehaviour
         if (!interacting && currentHit.collider != null)
         {
             Interactables interactable = currentHit.collider.GetComponent<Interactables>();
-            if (interactable != null)
+
+            // Só pega se for grabable
+            if (interactable != null && interactable.grabable)
             {
                 heldObject = currentHit.collider.gameObject;
                 interacting = true;
 
-                // 🔹 Desativa física
+                // Desativa física
                 Rigidbody rb = heldObject.GetComponent<Rigidbody>();
                 if (rb != null)
                 {
@@ -146,7 +146,7 @@ public class PlayerInteraction : MonoBehaviour
                     rb.useGravity = false;
                 }
 
-                // 🔹 Desativa collider
+                // Desativa collider
                 Collider objCollider = heldObject.GetComponent<Collider>();
                 if (objCollider != null)
                     objCollider.enabled = false;
@@ -160,7 +160,6 @@ public class PlayerInteraction : MonoBehaviour
 
         if (heldObject != null)
         {
-            // 🔹 Reativa física
             Rigidbody rb = heldObject.GetComponent<Rigidbody>();
             if (rb != null)
             {
@@ -168,7 +167,6 @@ public class PlayerInteraction : MonoBehaviour
                 rb.useGravity = true;
             }
 
-            // 🔹 Reativa collider
             Collider objCollider = heldObject.GetComponent<Collider>();
             if (objCollider != null)
                 objCollider.enabled = true;
@@ -177,41 +175,28 @@ public class PlayerInteraction : MonoBehaviour
             interacting = false;
         }
     }
-   public void OnEquipEvent(InputAction.CallbackContext context)
+
+    public void OnEquipEvent(InputAction.CallbackContext context)
     {
-        if(heldObject != null && heldObject.GetComponent<Equippable>() != null)
+        if (heldObject != null && heldObject.GetComponent<Equippable>() != null)
         {
             Inventory.inventoryItems.Add(heldObject.name);
             Destroy(heldObject);
 
-            // Limpa a referência para poder pegar novos itens
             heldObject = null;
             interacting = false;
         }
     }
-    
+
     public void OnCellphoneEvent(InputAction.CallbackContext context)
     {
         if (context.performed)
-    {
-        celularAtivo = !celularAtivo;
-
-        // Ativa/desativa celular
-        cellphone.SetActive(celularAtivo);
-
-        // Ativa/desativa o script de câmera
-        lookScript.enabled = !celularAtivo;
-
-        // Trava/destrava o cursor
-        if (celularAtivo)
         {
-            Cursor.lockState = CursorLockMode.None;   // libera o cursor
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.Locked; // trava o cursor no centro
+            celularAtivo = !celularAtivo;
+
+            cellphone.SetActive(celularAtivo);
+            lookScript.enabled = !celularAtivo;
+            Cursor.lockState = celularAtivo ? CursorLockMode.None : CursorLockMode.Locked;
         }
     }
-    }
-
 }

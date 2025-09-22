@@ -11,6 +11,8 @@ TagManager:
   - Mattress
   - Plate
   - Sun
+  - Door
+  - Worker
   layers:
   - Default
   - TransparentFX

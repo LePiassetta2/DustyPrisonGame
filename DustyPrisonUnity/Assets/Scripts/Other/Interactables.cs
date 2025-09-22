@@ -8,5 +8,6 @@ public class Interactables : MonoBehaviour
 
     [HideInInspector]
     public bool isMoving;
+    public bool grabable = false;
 
 }
