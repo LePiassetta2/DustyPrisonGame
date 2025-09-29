@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{5249003e-23f7-4804-8c14-dab8bad65be7}">
+		<property name="assetPath">
+			<value>BreakingBar.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>20.166530612244898</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{bfd77ecc-e0ad-4b25-941e-e6ce1d121264}</destination>
+		</relationship>
+	</object>
+</objects>
