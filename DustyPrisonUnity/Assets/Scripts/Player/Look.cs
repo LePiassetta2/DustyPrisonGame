@@ -17,7 +17,7 @@ public class Look : MonoBehaviour
 
     void Start()
     {
-
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     public void OnLookEvent(InputAction.CallbackContext context)
