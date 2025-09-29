@@ -252,7 +252,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 6549959998690101227}
   cacheVersion: 131849
-  cacheTime: 638947390025293222
+  cacheTime: 638947441571074336
   SerializableEventsDict:
   - key: event:/PoliceTalk3
     index: 0
@@ -297,7 +297,7 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638947390025278176
+  lastModified: 638947441571059269
   FileSizes:
   - Name: Desktop
     Value: 2258272
@@ -398,7 +398,7 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638947390025293222
+  lastModified: 638947441571074336
   FileSizes:
   - Name: Desktop
     Value: 1352
