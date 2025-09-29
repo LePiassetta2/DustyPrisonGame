@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{9ad1d737-1ca7-45a2-9ad1-b21fc34963a6}">
+		<property name="assetPath">
+			<value>METALPIPE.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>4.5453061224489799</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{bfd77ecc-e0ad-4b25-941e-e6ce1d121264}</destination>
+		</relationship>
+	</object>
+</objects>

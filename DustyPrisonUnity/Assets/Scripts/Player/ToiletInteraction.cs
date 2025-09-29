@@ -1,10 +1,14 @@
 using UnityEngine;
+using FMODUnity;
 
 public class ToiletInteraction : MonoBehaviour
 {
     [SerializeField] private GameObject fixedToilet;
     [SerializeField] private GameObject brokenToilet;
     [SerializeField] private TimerController timerController;
+
+    [Header("Som do vaso quebrando (FMOD)")]
+    [SerializeField] private EventReference toiletBreakSound;
 
     private bool quebrado = false;
 
@@ -17,6 +21,12 @@ public class ToiletInteraction : MonoBehaviour
 
             quebrado = true;
             timerController.IniciarTimer();
+
+            // Toca o som configurado no FMOD
+            if (!toiletBreakSound.IsNull)
+            {
+                RuntimeManager.PlayOneShot(toiletBreakSound, transform.position);
+            }
         }
     }
 
