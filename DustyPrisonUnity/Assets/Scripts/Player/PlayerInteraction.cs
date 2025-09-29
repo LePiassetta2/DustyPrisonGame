@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using FMODUnity;
+using FMOD.Studio;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -11,6 +13,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private float rotateSpeed = 5f;
     [SerializeField] private GameObject cellphone;
     [SerializeField] private Look lookScript;
+    [SerializeField] private EventReference PickupSound;
 
     public GameObject objectViewer;
     public UIManager uiManager;
@@ -138,6 +141,8 @@ public class PlayerInteraction : MonoBehaviour
                 heldObject = currentHit.collider.gameObject;
                 interacting = true;
 
+                RuntimeManager.PlayOneShot(PickupSound, transform.position);
+
                 // Desativa física
                 Rigidbody rb = heldObject.GetComponent<Rigidbody>();
                 if (rb != null)
@@ -152,6 +157,7 @@ public class PlayerInteraction : MonoBehaviour
                     objCollider.enabled = false;
             }
         }
+
     }
 
     public void OnDropEvent(InputAction.CallbackContext context)
