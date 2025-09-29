@@ -79,7 +79,7 @@
 			<value>7.5</value>
 		</property>
 		<property name="volume">
-			<value>-7.5</value>
+			<value>-15</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{afedd7ff-33c8-4ebe-b332-7405b106258a}</destination>

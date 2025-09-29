@@ -81,7 +81,9 @@
 		<property name="length">
 			<value>14.485895833333334</value>
 		</property>
-		<property name="name" />
+		<property name="volume">
+			<value>1</value>
+		</property>
 		<relationship name="fadeOutCurve">
 			<destination>{fd286333-b79a-4e17-8970-9930eed95773}</destination>
 		</relationship>

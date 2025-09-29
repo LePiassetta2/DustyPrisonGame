@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{56fa24a9-6799-424f-ac28-021638034c85}">
+		<property name="assetPath">
+			<value>Footsteps2.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>6.711125</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{bfd77ecc-e0ad-4b25-941e-e6ce1d121264}</destination>
+		</relationship>
+	</object>
+</objects>

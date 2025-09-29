@@ -81,6 +81,9 @@
 		<property name="timelockedOffset">
 			<value>29</value>
 		</property>
+		<property name="volume">
+			<value>-16.5</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{afedd7ff-33c8-4ebe-b332-7405b106258a}</destination>
 		</relationship>
