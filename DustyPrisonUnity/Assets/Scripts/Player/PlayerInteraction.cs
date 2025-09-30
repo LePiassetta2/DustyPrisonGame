@@ -23,10 +23,10 @@ public class PlayerInteraction : MonoBehaviour
     private Outline lastOutline;
     private bool dot = false;
     private bool interacting = false;
-    private bool celularAtivo;
 
     private Vector3 origem;
     private Vector3 direcao;
+    
 
     void Start()
     {
@@ -64,6 +64,10 @@ public class PlayerInteraction : MonoBehaviour
                     Time.deltaTime * rotateSpeed
                 );
             }
+            uiManager.ShowDropButton();
+            uiManager.ShowEquipButton(true);
+            
+
         }
     }
 
@@ -164,6 +168,9 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (!context.performed) return;
 
+        uiManager.ShowPickButton();
+        uiManager.ShowEquipButton(false);
+
         if (heldObject != null)
         {
             Rigidbody rb = heldObject.GetComponent<Rigidbody>();
@@ -185,7 +192,10 @@ public class PlayerInteraction : MonoBehaviour
     public void OnEquipEvent(InputAction.CallbackContext context)
     {
         if (heldObject != null && heldObject.GetComponent<Equippable>() != null)
-        {
+        {   
+            uiManager.ShowEquipButton(false);
+            uiManager.ShowPickButton();
+            
             Inventory.inventoryItems.Add(heldObject.name);
             PhoneManager.haveCellPhone.Add(heldObject.name);
             Destroy(heldObject);

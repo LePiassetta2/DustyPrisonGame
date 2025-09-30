@@ -31,6 +31,7 @@ public class PhoneManager : MonoBehaviour
 
     private bool celularAtivo = false;
     [SerializeField] private Look look; 
+    public UIManager uiManager;
 
     void Start()
     {
@@ -75,6 +76,7 @@ public class PhoneManager : MonoBehaviour
         telephoneScreen.SetActive(true);
         mainScreen.SetActive(false);
     }
+
     
     public void OncCellphoneEvent(InputAction.CallbackContext context)
     {
@@ -87,6 +89,7 @@ public class PhoneManager : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
                 cellphone.SetActive(true);
                 look.enabled = false;
+                
                
             }
             else
@@ -95,7 +98,6 @@ public class PhoneManager : MonoBehaviour
                 Cursor.lockState = CursorLockMode.Locked;
                 cellphone.SetActive(false);
                 
-
             }
         }
         

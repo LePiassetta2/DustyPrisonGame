@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class Inventory : MonoBehaviour
 {
     public static List<string> inventoryItems = new List<string>();
+    
 
     
     [SerializeField] private GameObject poster;
@@ -16,15 +17,18 @@ public class Inventory : MonoBehaviour
 
     private GameObject currentItem;
     private bool isHanding = false;
+    public UIManager uiManager;
 
     void Update()
     {
         inventoryCheck();
+        
     }
 
     // Mostra itens do inventário no console (só debug)
     void inventoryCheck()
     {
+
         if (Input.GetKeyUp(KeyCode.K))
         {
             foreach (string nome in inventoryItems)
@@ -32,6 +36,7 @@ public class Inventory : MonoBehaviour
                 Debug.Log(nome);
             }
         }
+        
     }
 
     // Chamado pelo Input System
@@ -46,6 +51,7 @@ public class Inventory : MonoBehaviour
         prefab = poster;
     else if (keyPressed == "2" && inventoryItems.Contains("BedBar"))
         prefab = bedBar;
+
 
     if (prefab == null) return;
 
@@ -77,6 +83,7 @@ private void EquipItem(GameObject prefab)
     
     if (currentItem != null)
         Destroy(currentItem);
+    
 
     currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation, handSlot);
     currentItem.transform.localPosition = Vector3.zero;
@@ -90,5 +97,6 @@ private void EquipItem(GameObject prefab)
     }
 
     isHanding = true;
+
 }   
 }

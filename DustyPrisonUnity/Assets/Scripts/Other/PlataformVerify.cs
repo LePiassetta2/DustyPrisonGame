@@ -11,8 +11,10 @@ public class PlataformVerify : MonoBehaviour
     #if UNITY_STANDALONE || UNITY_EDITOR
             if (mobileBinds != null)
             //mobileBinds.SetActive(false);
+
             Debug.Log("PC detectado → Objeto desativado");
     #elif UNITY_ANDROID || UNITY_IOS
+    Cursor.lockState = CursorLockMode.None;
             Debug.Log("Celular detectado");
     #endif
     }
