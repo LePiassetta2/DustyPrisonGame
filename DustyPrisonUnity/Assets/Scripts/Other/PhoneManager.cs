@@ -23,7 +23,8 @@ public class PhoneManager : MonoBehaviour
 
     [Header("Event")]
     [SerializeField] private UnityEvent unlockEvent;
-    [SerializeField] private UnityEvent disconnectEvent;
+    [SerializeField] private UnityEvent mainScreenEvent;
+    [SerializeField] private UnityEvent appEvent;
 
     [Header("Screens")]
     [SerializeField] private GameObject telephoneScreen;
@@ -68,7 +69,7 @@ public class PhoneManager : MonoBehaviour
 
     public void CancelCall()
     {
-        disconnectEvent.Invoke();
+        mainScreenEvent.Invoke();
     }
 
     void ResetInputField()
@@ -79,8 +80,7 @@ public class PhoneManager : MonoBehaviour
 
     public void TelephoneApp()
     {
-        telephoneScreen.SetActive(true);
-        mainScreen.SetActive(false);
+        appEvent.Invoke();
     }
 
     
