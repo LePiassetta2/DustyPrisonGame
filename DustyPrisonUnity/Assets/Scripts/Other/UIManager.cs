@@ -51,7 +51,7 @@ public class UIManager : MonoBehaviour
     public void ShowCellButton()
     {
         if (cellButton != null) cellButton.SetActive(true);
-    }//NAO SEI AONDE CARALHOES JOGAR ESSA FUNÇÃO
+    }
     
 
 }

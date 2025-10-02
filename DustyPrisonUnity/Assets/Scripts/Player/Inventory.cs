@@ -73,6 +73,7 @@ private void DropItem()
     {
         currentItem.SetActive(false);
         Destroy(currentItem); 
+        Debug.Log("Fiz ALguma Coisa");
         currentItem = null;
     }
     isHanding = false;
@@ -82,6 +83,7 @@ private void EquipItem(GameObject prefab)
 {
     
     if (currentItem != null)
+        
         Destroy(currentItem);
     
 
@@ -95,8 +97,14 @@ private void EquipItem(GameObject prefab)
         
         rb.detectCollisions = false;
     }
+    
 
     isHanding = true;
 
+
+    if (prefab.name == "Celular")
+    {
+        uiManager.ShowCellButton();
+    }
 }   
 }

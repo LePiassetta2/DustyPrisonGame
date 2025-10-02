@@ -198,6 +198,12 @@ public class PlayerInteraction : MonoBehaviour
             
             Inventory.inventoryItems.Add(heldObject.name);
             PhoneManager.haveCellPhone.Add(heldObject.name);
+            
+            if (heldObject.name == "Celular")
+            {
+                uiManager.ShowCellButton();
+            }
+            
             Destroy(heldObject);
 
             heldObject = null;

@@ -23,6 +23,7 @@ public class PhoneManager : MonoBehaviour
 
     [Header("Event")]
     [SerializeField] private UnityEvent unlockEvent;
+    [SerializeField] private UnityEvent disconnectEvent;
 
     [Header("Screens")]
     [SerializeField] private GameObject telephoneScreen;
@@ -31,7 +32,7 @@ public class PhoneManager : MonoBehaviour
 
     private bool celularAtivo = false;
     [SerializeField] private Look look; 
-    public UIManager uiManager;
+
 
     void Start()
     {
@@ -63,6 +64,11 @@ public class PhoneManager : MonoBehaviour
     public void CancelButton()
     {
         ResetInputField();
+    }
+
+    public void CancelCall()
+    {
+        disconnectEvent.Invoke();
     }
 
     void ResetInputField()
