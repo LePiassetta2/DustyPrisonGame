@@ -17,7 +17,7 @@ public class Look : MonoBehaviour
 
     void Start()
     {
-        //Cursor.lockState = CursorLockMode.Locked;
+        LockCursor();
     }
 
     public void OnLookEvent(InputAction.CallbackContext context)
@@ -35,5 +35,10 @@ public class Look : MonoBehaviour
 
         // Rotaciona o corpo do player para os lados
         transform.Rotate(Vector3.up * mouseInput.x * mouseSensitivity * Time.deltaTime);
+    }
+
+    public static void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
     }
 }
