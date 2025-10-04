@@ -7,6 +7,7 @@ public class Bar : MonoBehaviour
 {
     public GameObject bar;
     public GameObject dryIcon;
+    public GameObject progressBar;
     public int time;
     int counterForRun = 1;
     void Start()
@@ -31,6 +32,9 @@ public class Bar : MonoBehaviour
         {
             ColliderCheckForIcons.canProgress = false;
             ColliderCheckForIcons.isWet = !ColliderCheckForIcons.isWet;
+            progressBar.SetActive(false);
+            dryIcon.SetActive(true);
+            
         });
     }
 }
