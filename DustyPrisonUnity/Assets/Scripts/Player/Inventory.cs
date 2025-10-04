@@ -17,22 +17,6 @@ public class Inventory : MonoBehaviour
     private GameObject currentItem;
     private bool isHanding = false;
 
-    void Update()
-    {
-        inventoryCheck();
-    }
-
-    // Mostra itens do inventário no console (só debug)
-    void inventoryCheck()
-    {
-        if (Input.GetKeyUp(KeyCode.K))
-        {
-            foreach (string nome in inventoryItems)
-            {
-                Debug.Log(nome);
-            }
-        }
-    }
 
     // Chamado pelo Input System
     public void OnHandlingEvent(InputAction.CallbackContext context)

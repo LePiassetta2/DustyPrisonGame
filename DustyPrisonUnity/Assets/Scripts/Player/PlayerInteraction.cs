@@ -70,8 +70,9 @@ public class PlayerInteraction : MonoBehaviour
     void Interact()
     {
         bool dotAtivo = false;
+        int layerMask = ~LayerMask.GetMask("Ignore Raycast");
 
-        if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia))
+        if (Physics.Raycast(origem, direcao, out RaycastHit hit, distancia, layerMask))
         {
             currentHit = hit;
 
