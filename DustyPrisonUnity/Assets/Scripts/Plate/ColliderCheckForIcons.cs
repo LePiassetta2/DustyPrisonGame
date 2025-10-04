@@ -2,12 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CompareTag : MonoBehaviour
+public class ColliderCheckForIcons : MonoBehaviour
 {
     public GameObject wetIcon;
     public GameObject progressBar;
-    public bool canProgress = false;
-    private bool isWet;
+    public static bool canProgress = false;
+    public static bool isWet = true;
+
 
 
     void Start()
@@ -30,12 +31,12 @@ public class CompareTag : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && canProgress)
+        if (other.CompareTag("Player") && canProgress && isWet == true)
         {
   
           progressBar.SetActive(true);
         }
-        else if (other.CompareTag("Player") && canProgress == false)
+        else if (other.CompareTag("Player") && canProgress == false && isWet == true)
         {
           wetIcon.SetActive(true);
         }    
@@ -44,17 +45,23 @@ public class CompareTag : MonoBehaviour
           wetIcon.SetActive(false);
           canProgress = true;
         }
-
     }
+        
+
+    
     void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {
           wetIcon.SetActive(false);
           progressBar.SetActive(false);
+           
 
         }
-        
+        if (other.CompareTag("Sun"))
+        {
+          canProgress = false;
+        }
     }
     
    

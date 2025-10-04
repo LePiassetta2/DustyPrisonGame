@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,105 +5,113 @@ using UnityEngine.InputSystem;
 public class Inventory : MonoBehaviour
 {
     public static List<string> inventoryItems = new List<string>();
-    
 
-    
+    [Header("Prefabs de Itens")]
     [SerializeField] private GameObject poster;
     [SerializeField] private GameObject bedBar;
 
-    
+    [Header("Slot de Mão")]
     [SerializeField] private Transform handSlot;
 
     private GameObject currentItem;
     private bool isHanding = false;
-    public UIManager uiManager;
 
-    void Update()
+    public static bool isHandingBar = false;
+
+    private Animator playerAnimator;
+
+    private void Awake()
     {
-        inventoryCheck();
-        
-    }
-
-    // Mostra itens do inventário no console (só debug)
-    void inventoryCheck()
-    {
-
-        if (Input.GetKeyUp(KeyCode.K))
-        {
-            foreach (string nome in inventoryItems)
-            {
-                Debug.Log(nome);
-            }
-        }
-        
+        // Garante que o jogador tem um Animator
+        playerAnimator = GetComponent<Animator>();
+        if (playerAnimator == null)
+            Debug.LogWarning("Nenhum Animator encontrado no jogador!");
     }
 
     // Chamado pelo Input System
     public void OnHandlingEvent(InputAction.CallbackContext context)
-{
-    if (!context.performed) return;
-
-    string keyPressed = context.control.name;
-    GameObject prefab = null;
-
-    if (keyPressed == "1" && inventoryItems.Contains("Poster"))
-        prefab = poster;
-    else if (keyPressed == "2" && inventoryItems.Contains("BedBar"))
-        prefab = bedBar;
-
-
-    if (prefab == null) return;
-
-  
-    if (isHanding)
     {
-        DropItem();
+        if (!context.performed)
+            return;
+
+        string keyPressed = context.control.name;
+        GameObject prefab = null;
+
+        // Escolhe o item com base na tecla pressionada
+        if (keyPressed == "1" && inventoryItems.Contains("Poster"))
+        {
+            prefab = poster;
+        }
+        else if (keyPressed == "2" && inventoryItems.Contains("BedBar"))
+        {
+            prefab = bedBar;
+        }
+
+        if (prefab == null)
+            return;
+
+        // Alterna entre equipar e soltar
+        if (isHanding)
+        {
+            DropItem();
+        }
+        else
+        {
+            EquipItem(prefab);
+        }
     }
-    
-    else
+
+    private void DropItem()
     {
-        EquipItem(prefab);
-    }
-}
+        if (currentItem != null)
+        {
+            Destroy(currentItem);
+            currentItem = null;
+        }
 
-private void DropItem()
-{
-    if (currentItem != null)
+        isHanding = false;
+        isHandingBar = false;
+
+        Debug.Log("Item dropado.");
+    }
+
+    private void EquipItem(GameObject prefab)
     {
-        currentItem.SetActive(false);
-        Destroy(currentItem); 
-        Debug.Log("Fiz ALguma Coisa");
-        currentItem = null;
+        // Destroi item anterior
+        if (currentItem != null)
+            Destroy(currentItem);
+
+        // Instancia o novo item na mão
+        currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation, handSlot);
+        currentItem.transform.localPosition = Vector3.zero;
+        currentItem.transform.localRotation = Quaternion.identity;
+
+        Rigidbody rb = currentItem.GetComponent<Rigidbody>();
+        if (rb != null)
+            rb.detectCollisions = false;
+
+        isHanding = true;
+
+        // Se for a BedBar, configura o script dela
+        if (prefab == bedBar)
+        {
+            isHandingBar = true;
+
+            BedBarSwing swing = currentItem.GetComponent<BedBarSwing>();
+            if (swing != null)
+            {
+                swing.SetAnimatorReference(playerAnimator); // passa o Animator do player
+                swing.RegisterInputEvents(); // registra o input de ataque
+                Debug.Log("BedBar equipada e inputs conectados!");
+            }
+            else
+            {
+                Debug.LogWarning("BedBarSwing não encontrado no prefab da BedBar!");
+            }
+        }
+        else
+        {
+            isHandingBar = false;
+        }
     }
-    isHanding = false;
-}
-
-private void EquipItem(GameObject prefab)
-{
-    
-    if (currentItem != null)
-        
-        Destroy(currentItem);
-    
-
-    currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation, handSlot);
-    currentItem.transform.localPosition = Vector3.zero;
-    currentItem.transform.localRotation = Quaternion.identity;
-
-    Rigidbody rb = currentItem.GetComponent<Rigidbody>();
-    if (rb != null)
-    {
-        
-        rb.detectCollisions = false;
-    }
-    
-
-    isHanding = true;
-
-
-    if (prefab.name == "Celular")
-    {
-        uiManager.ShowCellButton();
-    }
-}   
 }

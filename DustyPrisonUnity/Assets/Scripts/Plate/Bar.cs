@@ -6,21 +6,35 @@ using DentedPixel;
 public class Bar : MonoBehaviour
 {
     public GameObject bar;
+    public GameObject dryIcon;
+    public GameObject progressBar;
     public int time;
+    int counterForRun = 1;
     void Start()
     {
-        AnimateBar();
+      
 
     }
 
     // Update is called once per frame
     void Update()
-    {
-        
+    { 
+        if(ColliderCheckForIcons.canProgress && counterForRun <= 1)
+        {
+            AnimateBar();
+            counterForRun++;
+        }
     }
 
     void AnimateBar()
     {
-        LeanTween.scaleX(bar,1, time);
+        LeanTween.scaleX(bar, 1, time).setOnComplete(() =>
+        {
+            ColliderCheckForIcons.canProgress = false;
+            ColliderCheckForIcons.isWet = !ColliderCheckForIcons.isWet;
+            progressBar.SetActive(false);
+            dryIcon.SetActive(true);
+            
+        });
     }
 }
