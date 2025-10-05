@@ -77,12 +77,12 @@ public class Inventory : MonoBehaviour
 
     private void EquipItem(GameObject prefab)
     {
-        // Destroi item anterior
+        // Destroi item anterior (se tiver)
         if (currentItem != null)
             Destroy(currentItem);
 
         // Instancia o novo item na mão
-        currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation, handSlot);
+        currentItem = Instantiate(prefab, handSlot.position, handSlot.rotation * Quaternion.Euler(0, -180, 0), handSlot);
         currentItem.transform.localPosition = Vector3.zero;
         currentItem.transform.localRotation = Quaternion.identity;
 
@@ -92,7 +92,7 @@ public class Inventory : MonoBehaviour
 
         isHanding = true;
 
-        // Se for a BedBar, configura o script dela
+        // Se for a BedBar, ativa a flag e configura o Animator
         if (prefab == bedBar)
         {
             isHandingBar = true;
@@ -101,8 +101,6 @@ public class Inventory : MonoBehaviour
             if (swing != null)
             {
                 swing.SetAnimatorReference(playerAnimator); // passa o Animator do player
-                swing.RegisterInputEvents(); // registra o input de ataque
-                Debug.Log("BedBar equipada e inputs conectados!");
             }
             else
             {
@@ -115,3 +113,4 @@ public class Inventory : MonoBehaviour
         }
     }
 }
+
