@@ -3,66 +3,81 @@ using UnityEngine.InputSystem;
 
 public class BedBarSwing : MonoBehaviour
 {
+    [Header("Animação")]
     [SerializeField] private Animator animator;
     [SerializeField] private string triggerName = "Click";
 
-    private PlayerInput playerInput;
+    private InputAction attackAction;
+    public bool attackPressed = false;
+
+    public static bool brakeToilet = false;
 
     private void Awake()
     {
         if (animator == null)
             animator = GetComponent<Animator>();
-    }
 
-    // ✅ Esse método é o que faltava — o Inventory vai chamá-lo
-    public void SetAnimatorReference(Animator animatorRef)
-    {
-        animator = animatorRef;
-    }
+        // Cria a InputAction "Attack" que dispara com o botão esquerdo do mouse
+        attackAction = new InputAction("Attack", binding: "<Mouse>/leftButton");
 
-    public void RegisterInputEvents()
-    {
-        playerInput = FindObjectOfType<PlayerInput>();
+        // Registra o evento
+        attackAction.performed += OnAttack;
 
-        if (playerInput != null)
-        {
-            // Conecta uma única função a todos os inputs
-            playerInput.onActionTriggered += OnActionTriggered;
-            Debug.Log("Eventos conectados via onActionTriggered para " + gameObject.name);
-        }
-        else
-        {
-            Debug.LogError("PlayerInput não encontrado na cena!");
-        }
+        // Ativa a ação
+        attackAction.Enable();
+
     }
 
     private void OnDestroy()
     {
-        if (playerInput != null)
-            playerInput.onActionTriggered -= OnActionTriggered;
+        // Limpeza
+        attackAction.performed -= OnAttack;
+        attackAction.Disable();
     }
 
-    // Chamado sempre que QUALQUER ação é executada
-    private void OnActionTriggered(InputAction.CallbackContext context)
+    void Update()
     {
-        // Filtra pelo nome da Action configurada no Input Actions
-        if (context.action.name == "Attack" && context.performed)
+        if(attackPressed == true && PlayerInteraction.isToiletViewing == true)
         {
-            if (!Inventory.isHandingBar) return;
-
-            if (animator == null)
-                animator = GetComponent<Animator>();
-
-            if (animator != null)
-            {
-                Debug.Log("Ataque executado via PlayerInput.onActionTriggered!");
-                animator.SetTrigger(triggerName);
-            }
-            else
-            {
-                Debug.LogWarning("Animator não encontrado!");
-            }
-            print ("ta certo");
+            brakeToilet = true;
+           if(brakeToilet == true)
+           {
+            //print("ab");
+           }
+        }
+        else
+        {
+            attackPressed = false;
+            brakeToilet = false;
         }
     }
+
+    private void OnAttack(InputAction.CallbackContext context)
+    {
+        attackPressed = true;
+
+        // Confirma que o personagem está com a barra equipada
+        if (!Inventory.isHandingBar)
+            return;
+
+        if (animator == null)
+            animator = GetComponent<Animator>();
+
+        if (animator != null)
+        {
+            animator.SetTrigger(triggerName);
+        }
+        else
+        {
+            Debug.LogWarning("Animator não encontrado!");
+        }
+    
+    }
+
+    // Opcional: mudar o Animator dinamicamente
+    public void SetAnimatorReference(Animator animatorRef)
+    {
+        animator = animatorRef;
+    }
 }
+

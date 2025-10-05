@@ -11928,6 +11928,61 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1228155359}
   m_Mesh: {fileID: -871618033292611592, guid: b5cc7a62c0acb714d9685d7bbdefe834, type: 3}
+--- !u!1 &1238685310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1238685312}
+  - component: {fileID: 1238685311}
+  m_Layer: 0
+  m_Name: ToiletInteraction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1238685311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238685310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba195d27ef7798e47b070353e5e14d01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fixedToilet: {fileID: 919132149170424671}
+  brokenToilet: {fileID: 919132147856155173}
+  timerController: {fileID: 1254895007}
+  toiletBreakSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  canBrakeWithBar: 1
+--- !u!4 &1238685312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238685310}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 31.860756, y: -8.191779, z: 2.8163953}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1239566967
 GameObject:
   m_ObjectHideFlags: 0
@@ -21608,6 +21663,7 @@ MonoBehaviour:
       Data3: -832514175
       Data4: 1050607595
     Path: event:/ToiletBreaking
+  canBrakeWithBar: 0
 --- !u!1 &1722096418
 GameObject:
   m_ObjectHideFlags: 0
@@ -22844,6 +22900,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1829769720}
   m_Mesh: {fileID: -1550514412580984892, guid: 49d63d80e4c737d488713c523be0f5f0, type: 3}
+--- !u!1 &1831661643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1831661645}
+  - component: {fileID: 1831661644}
+  m_Layer: 0
+  m_Name: Raycast
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1831661644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831661643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8108c7c6565aff446aa30a68bf1b59d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  myCam: {fileID: 963194227}
+  distancia: 5
+--- !u!4 &1831661645
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831661643}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 33.725876, y: -8.687772, z: 0.8247921}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 12
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1836087149
 GameObject:
   m_ObjectHideFlags: 0
@@ -23195,9 +23297,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   poster: {fileID: 9144160048411076385, guid: 447aaf6a5be9b2d42b1913c16344d895, type: 3}
-  bedBar: {fileID: 3533070086026117227, guid: b0d0091a3c5da7c408fa2eafc7dda76c, type: 3}
+  bedBar: {fileID: 5593534366129353583, guid: b0d0091a3c5da7c408fa2eafc7dda76c, type: 3}
   handSlot: {fileID: 509296145}
-  uiManager: {fileID: 0}
 --- !u!114 &1836087160
 MonoBehaviour:
   m_ObjectHideFlags: 0

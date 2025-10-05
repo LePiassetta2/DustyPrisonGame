@@ -8,7 +8,7 @@ using FMOD.Studio;
 public class PlayerInteraction : MonoBehaviour
 {
     [SerializeField] private Camera myCam;
-    [SerializeField] private float distancia = 10f;
+    [SerializeField] private float distancia = 5f;
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float rotateSpeed = 5f;
     [SerializeField] private GameObject cellphone;
@@ -24,6 +24,7 @@ public class PlayerInteraction : MonoBehaviour
     private bool dot = false;
     private bool interacting = false;
     private bool celularAtivo;
+    public static bool isToiletViewing = false;
 
     private Vector3 origem;
     private Vector3 direcao;
@@ -76,6 +77,15 @@ public class PlayerInteraction : MonoBehaviour
         {
             currentHit = hit;
 
+            if(hit.collider.CompareTag("Toilet"))
+            {
+                isToiletViewing = true;
+            }
+            else
+            {
+                isToiletViewing = false;
+            }
+
             Interactables interact = hit.collider.GetComponent<Interactables>();
 
             if (interact != null)
@@ -118,6 +128,7 @@ public class PlayerInteraction : MonoBehaviour
                 lastOutline.enabled = false;
                 lastOutline = null;
             }
+            
         }
 
         // Atualiza o ponto verde na UI apenas se houver Interactable
