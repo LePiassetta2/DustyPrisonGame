@@ -26,7 +26,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 8000
+  Length: 22000
 --- !u!114 &-6675302994432942943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54,33 +54,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 19000
---- !u!114 &-6641965488942914059
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/DoorOpening2
-  m_EditorClassIdentifier: 
-  Path: event:/DoorOpening2
-  Guid:
-    Data1: 1966110553
-    Data2: 1246597865
-    Data3: -893897282
-    Data4: -2003248861
-  Banks:
-  - {fileID: -2348098947169348220}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 2900
 --- !u!114 &-6556038113677466774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,10 +150,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638951960967505942
+  lastModified: 638950263355555158
   FileSizes:
   - Name: Desktop
-    Value: 1490
+    Value: 1352
   Exists: 1
 --- !u!114 &-2348098947169348220
 MonoBehaviour:
@@ -197,10 +170,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638951960967485806
+  lastModified: 638950263355534928
   FileSizes:
   - Name: Desktop
-    Value: 2335744
+    Value: 2258272
   Exists: 1
 --- !u!114 &-2048017664884858975
 MonoBehaviour:
@@ -313,16 +286,13 @@ MonoBehaviour:
   - {fileID: -7130126109292808919}
   - {fileID: -1244176170021460329}
   - {fileID: 6100337044651855904}
-  - {fileID: 6060627389811002796}
-  - {fileID: -6641965488942914059}
-  - {fileID: 6459289997887432411}
   EditorParameters: []
   MasterBanks:
   - {fileID: -2348098947169348220}
   StringsBanks:
   - {fileID: -3557414074844772161}
   cacheVersion: 131849
-  cacheTime: 638951960967505942
+  cacheTime: 638950263355555158
   SerializableEventsDict:
   - key: event:/PoliceTalk3
     index: 0
@@ -352,12 +322,6 @@ MonoBehaviour:
     index: 12
   - key: event:/METALDoorOpening
     index: 13
-  - key: event:/Blow
-    index: 14
-  - key: event:/DoorOpening2
-    index: 15
-  - key: event:/Faucet
-    index: 16
 --- !u!114 &284025096075364515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,33 +430,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1500
---- !u!114 &6060627389811002796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Blow
-  m_EditorClassIdentifier: 
-  Path: event:/Blow
-  Guid:
-    Data1: -1898378379
-    Data2: 1324077842
-    Data3: -793375074
-    Data4: -1211367292
-  Banks:
-  - {fileID: -2348098947169348220}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1060
 --- !u!114 &6100337044651855904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -520,33 +457,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1300
---- !u!114 &6459289997887432411
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Faucet
-  m_EditorClassIdentifier: 
-  Path: event:/Faucet
-  Guid:
-    Data1: 84893693
-    Data2: 1269762452
-    Data3: -1904693587
-    Data4: -1684754070
-  Banks:
-  - {fileID: -2348098947169348220}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 783
 --- !u!114 &6694623786654975790
 MonoBehaviour:
   m_ObjectHideFlags: 0

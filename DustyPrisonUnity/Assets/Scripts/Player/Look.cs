@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Look : MonoBehaviour
 {
@@ -8,10 +9,12 @@ public class Look : MonoBehaviour
 
     private float xRotation = 0f;
     private Vector2 mouseInput;
+    public Slider sensitivitySlider;
     
 
     void Update()
     {
+        if (sensitivitySlider != null)mouseSensitivity = sensitivitySlider.value;
         RotateMouse();
     }
 
@@ -40,5 +43,9 @@ public class Look : MonoBehaviour
     public static void LockCursor()
     {
         Cursor.lockState = CursorLockMode.Locked;
+    }
+    public static void UnLockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
     }
 }

@@ -1,16 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class UIManager : MonoBehaviour
 {
     public static List<string> haveCellPhone = new List<string>();
     public static UIManager instance;
     public GameObject greenDot;
+    public GameObject whiteDot;
     [SerializeField] private GameObject pickButton;
     [SerializeField] private GameObject dropButton;
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject cellButton;
+
+    [Header("Menus")]
+     public GameObject menuPrincipal;
+     public GameObject menuOptions;
+     public GameObject menuCredits;
+    
  
 
     private void Awake()
@@ -51,6 +63,38 @@ public class UIManager : MonoBehaviour
     public void ShowCellButton()
     {
         if (cellButton != null) cellButton.SetActive(true);
+    }
+     public void TrocarCena(string nomeCena)
+     {
+          SceneManager.LoadScene(nomeCena);
+     }
+     
+     public void Sair()
+     {
+          Debug.Log("jogo fechado");
+        
+        #if UNITY_EDITOR
+            EditorApplication.isPlaying = false; // Para o Play Mode no editor
+        #else
+            Application.Quit(); // Fecha o jogo no build
+        #endif
+     }
+
+     public void AbrirMenu(GameObject menu)
+     {
+          if (menu != null)
+          menu.SetActive(true);
+     }
+
+     public void FecharMenu(GameObject menu)
+     {
+          if (menu != null)
+          menu.SetActive(false);
+     }
+
+     public void OnMenuEvent(InputAction.CallbackContext context)
+    {
+        AbrirMenu(menuOptions);
     }
     
 
