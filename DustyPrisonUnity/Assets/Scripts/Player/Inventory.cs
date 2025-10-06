@@ -9,6 +9,7 @@ public class Inventory : MonoBehaviour
     [Header("Prefabs de Itens")]
     [SerializeField] private GameObject poster;
     [SerializeField] private GameObject bedBar;
+    [SerializeField] private GameObject lighter; // ✅ Novo item (slot 3)
 
     [Header("Slot de Mão")]
     [SerializeField] private Transform handSlot;
@@ -46,6 +47,10 @@ public class Inventory : MonoBehaviour
         {
             prefab = bedBar;
         }
+        else if (keyPressed == "3" && inventoryItems.Contains("Lighter(Clone)")) // ✅ Novo slot
+        {
+            prefab = lighter;
+        }
 
         if (prefab == null)
             return;
@@ -65,6 +70,14 @@ public class Inventory : MonoBehaviour
     {
         if (currentItem != null)
         {
+            // Se for o isqueiro, avisa o RiceThrower
+            if (currentItem == lighter)
+            {
+                RiceThrower thrower = FindObjectOfType<RiceThrower>();
+                if (thrower != null)
+                    thrower.SetLighterActive(false);
+            }
+
             Destroy(currentItem);
             currentItem = null;
         }
@@ -111,6 +124,13 @@ public class Inventory : MonoBehaviour
         {
             isHandingBar = false;
         }
+
+        // ✅ Se for o isqueiro, avisa o RiceThrower
+        if (prefab == lighter)
+        {
+            RiceThrower thrower = FindObjectOfType<RiceThrower>();
+            if (thrower != null)
+                thrower.SetLighterActive(true);
+        }
     }
 }
-

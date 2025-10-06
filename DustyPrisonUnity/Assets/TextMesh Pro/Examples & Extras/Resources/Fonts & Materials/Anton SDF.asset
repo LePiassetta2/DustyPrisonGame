@@ -214,6 +214,66 @@ MonoBehaviour:
     m_Y: 0
     m_Width: 895
     m_Height: 1023
+  - m_X: 110
+    m_Y: 30
+    m_Width: 18
+    m_Height: 61
+  - m_X: 207
+    m_Y: 91
+    m_Width: 39
+    m_Height: 87
+  - m_X: 268
+    m_Y: 267
+    m_Width: 755
+    m_Height: 756
+  - m_X: 327
+    m_Y: 180
+    m_Width: 696
+    m_Height: 843
+  - m_X: 107
+    m_Y: 122
+    m_Width: 3
+    m_Height: 60
+  - m_X: 107
+    m_Y: 156
+    m_Width: 39
+    m_Height: 26
+  - m_X: 168
+    m_Y: 269
+    m_Width: 855
+    m_Height: 754
+  - m_X: 168
+    m_Y: 182
+    m_Width: 39
+    m_Height: 841
+  - m_X: 0
+    m_Y: 211
+    m_Width: 46
+    m_Height: 2
+  - m_X: 0
+    m_Y: 303
+    m_Width: 1023
+    m_Height: 720
+  - m_X: 63
+    m_Y: 273
+    m_Width: 960
+    m_Height: 750
+  - m_X: 63
+    m_Y: 213
+    m_Width: 44
+    m_Height: 810
+  - m_X: 448
+    m_Y: 179
+    m_Width: 575
+    m_Height: 844
+  - m_X: 509
+    m_Y: 115
+    m_Width: 514
+    m_Height: 908
+  - m_X: 509
+    m_Y: 89
+    m_Width: 8
+    m_Height: 934
   m_fontInfo:
     Name: Anton
     PointSize: 73

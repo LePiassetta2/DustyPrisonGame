@@ -41,7 +41,7 @@ public class RiceThrower : MonoBehaviour
         if (context.performed && !isPlaying) 
         {
             isPlaying = true;
-            isLighterActive = true;
+            //isLighterActive = true;
 
             if (!flourSound.IsNull)
                 RuntimeManager.PlayOneShot(flourSound, transform.position);
