@@ -27,7 +27,11 @@ public class Inventory : MonoBehaviour
         // Garante que o jogador tem um Animator
         playerAnimator = GetComponent<Animator>();
         //f (playerAnimator == null)
-          //  Debug.LogWarning("Nenhum Animator encontrado no jogador!");
+        //  Debug.LogWarning("Nenhum Animator encontrado no jogador!");
+    }
+    void Update()
+    {
+        Verify();
     }
 
     // Chamado pelo Input System
@@ -43,6 +47,7 @@ public class Inventory : MonoBehaviour
         if (keyPressed == "1" && inventoryItems.Contains("Poster"))
         {
             prefab = poster;
+            print("funcionou");
         }
         else if (keyPressed == "2" && inventoryItems.Contains("BedBar"))
         {
@@ -106,7 +111,7 @@ public class Inventory : MonoBehaviour
 
         isHanding = true;
 
-        
+
 
         // Se for a BedBar, ativa a flag e configura o Animator
         if (prefab == bedBar)
@@ -136,9 +141,27 @@ public class Inventory : MonoBehaviour
                 thrower.SetLighterActive(true);
         }
 
-        if (prefab.name == "Celular")
+        
+    }
+
+    public void Verify()
+    {
+        if (inventoryItems.Contains("Poster"))
+        {
+            uiManager.ShowPosterButton();
+        }
+        if (inventoryItems.Contains("Lighter(Clone)"))
+        {
+            uiManager.ShowLighterButton();
+        }
+        if (inventoryItems.Contains("BedBar"))
+        {
+            uiManager.ShowBarButton();
+        }
+        if (inventoryItems.Contains("Celular"))
         {
             uiManager.ShowCellButton();
         }
+        
     }
 }

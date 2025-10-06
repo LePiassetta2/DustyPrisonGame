@@ -21,6 +21,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject cellButton;
     [SerializeField] private GameObject riceButton;
+    [SerializeField] private GameObject posterButton;
+
+    [SerializeField] private GameObject barButton;
+    [SerializeField] private GameObject lighetButton;
     [SerializeField] private EventReference Music;
     [SerializeField] private EventReference MusicFinal;
 
@@ -74,6 +78,19 @@ public class UIManager : MonoBehaviour
     {
         riceButton.SetActive(true);
     }
+    public void ShowPosterButton()
+    {
+        posterButton.SetActive(true);
+    }
+    public void ShowLighterButton()
+    {
+        lighetButton.SetActive(true);
+    }
+    public void ShowBarButton()
+    {
+        barButton.SetActive(true);
+    }
+
 
     public void CenaMenu(string nomeCena)
     {
