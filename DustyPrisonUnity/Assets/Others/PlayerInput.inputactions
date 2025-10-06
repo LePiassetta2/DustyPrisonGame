@@ -266,6 +266,17 @@
                 },
                 {
                     "name": "",
+                    "id": "e2b02943-99c6-41d9-a7e9-b2c2c0632b75",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Handling",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "1d9871d0-0df7-4cfd-b489-e3bad643c7b4",
                     "path": "<Keyboard>/m",
                     "interactions": "",

@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9164615968634070583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Explosion
+  m_EditorClassIdentifier: 
+  Path: event:/Explosion
+  Guid:
+    Data1: -1264867502
+    Data2: 1161391221
+    Data3: -408611431
+    Data4: -973012285
+  Banks:
+  - {fileID: 7150009539116058214}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 10500
 --- !u!114 &-8939005001333593773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,13 +384,15 @@ MonoBehaviour:
   - {fileID: 6886421956607865523}
   - {fileID: -4164755356856883301}
   - {fileID: -198942438109449382}
+  - {fileID: 5461383216536047167}
+  - {fileID: -9164615968634070583}
   EditorParameters: []
   MasterBanks:
   - {fileID: 7150009539116058214}
   StringsBanks:
   - {fileID: 4511274645198965495}
   cacheVersion: 131849
-  cacheTime: 638952845287106151
+  cacheTime: 638953081359388468
   SerializableEventsDict:
   - key: event:/PoliceTalk3
     index: 0
@@ -399,6 +428,10 @@ MonoBehaviour:
     index: 15
   - key: event:/Faucet
     index: 16
+  - key: event:/CutsceneMusic1
+    index: 17
+  - key: event:/Explosion
+    index: 18
 --- !u!114 &273190874878870385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -506,7 +539,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1480
+  Length: 2900
 --- !u!114 &4511274645198965495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,11 +555,38 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638952845287106151
+  lastModified: 638953081359388468
   FileSizes:
   - Name: Desktop
-    Value: 1490
+    Value: 1574
   Exists: 1
+--- !u!114 &5461383216536047167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/CutsceneMusic1
+  m_EditorClassIdentifier: 
+  Path: event:/CutsceneMusic1
+  Guid:
+    Data1: -787969784
+    Data2: 1265839874
+    Data3: 435401882
+    Data4: -738659811
+  Banks:
+  - {fileID: 7150009539116058214}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 31866
 --- !u!114 &6886421956607865523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -569,8 +629,8 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638952845287096026
+  lastModified: 638953081359377377
   FileSizes:
   - Name: Desktop
-    Value: 2335744
+    Value: 2968544
   Exists: 1

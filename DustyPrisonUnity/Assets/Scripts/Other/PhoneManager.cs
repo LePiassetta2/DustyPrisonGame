@@ -9,6 +9,7 @@ public class PhoneManager : MonoBehaviour
 {
      public static List<string> haveCellPhone = new List<string>();
 
+
     [Header("Key Code Fields")]
     [SerializeField] private string phonePasscode;
     [SerializeField] private string wrongPasscodeMessage = "ERORR";
@@ -34,6 +35,7 @@ public class PhoneManager : MonoBehaviour
     private bool celularAtivo = false;
     [SerializeField] private Look look; 
 
+    public static bool numCerto = false;
 
     void Start()
     {
@@ -55,6 +57,7 @@ public class PhoneManager : MonoBehaviour
         if(keyInputField.text == phonePasscode)
         {
             unlockEvent.Invoke();
+            numCerto = true;
         }
         else
         {
