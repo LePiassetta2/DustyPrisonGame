@@ -26,8 +26,8 @@ public class Inventory : MonoBehaviour
     {
         // Garante que o jogador tem um Animator
         playerAnimator = GetComponent<Animator>();
-        if (playerAnimator == null)
-            Debug.LogWarning("Nenhum Animator encontrado no jogador!");
+        //f (playerAnimator == null)
+          //  Debug.LogWarning("Nenhum Animator encontrado no jogador!");
     }
 
     // Chamado pelo Input System

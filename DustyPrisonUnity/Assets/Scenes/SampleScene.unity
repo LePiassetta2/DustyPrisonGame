@@ -339,11 +339,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1111936110}
-  - {fileID: 4431139651741058186}
   - {fileID: 701087743}
   - {fileID: 2382459063952838499}
   - {fileID: 1254895004}
   - {fileID: 539724005}
+  - {fileID: 4431139651741058186}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3154,9 +3154,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1387230787}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
-        m_MethodName: Play
+      - m_Target: {fileID: 1387230785}
+        m_TargetAssemblyTypeName: PhoneManager, Assembly-CSharp
+        m_MethodName: TelephoneApp
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3166,9 +3166,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1387230785}
-        m_TargetAssemblyTypeName: PhoneManager, Assembly-CSharp
-        m_MethodName: TelephoneApp
+      - m_Target: {fileID: 1387230787}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6701,7 +6701,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &539724005
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6722,7 +6722,7 @@ RectTransform:
   - {fileID: 391721959}
   - {fileID: 1917976907}
   m_Father: {fileID: 18898575}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -8333,7 +8333,7 @@ RectTransform:
   - {fileID: 772394187}
   - {fileID: 1299441749}
   m_Father: {fileID: 18898575}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -19027,7 +19027,7 @@ RectTransform:
   - {fileID: 656556237}
   - {fileID: 1689174860}
   m_Father: {fileID: 18898575}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -19143,7 +19143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c5b0034de3aef4f9b7071e6aba32f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tempoInicial: 60
+  tempoInicial: 10
   timerText: {fileID: 1254895005}
   timerEncanador: {fileID: 1689174861}
   encanador: {fileID: 709604167}
@@ -20675,11 +20675,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -894777587
-      Data2: 1138345542
-      Data3: -1264109165
-      Data4: 637210191
-    Path: event:/Clickbutton
+      Data1: 254393416
+      Data2: 1086456055
+      Data3: 1988661433
+      Data4: -246189809
+    Path: event:/Click
   Event: 
   EventPlayTrigger: 1
   EventStopTrigger: 0
@@ -23789,8 +23789,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31687,10 +31687,10 @@ MonoBehaviour:
   CollisionTag: Door
   EventReference:
     Guid:
-      Data1: -1956976247
-      Data2: 1175191140
-      Data3: -1798327899
-      Data4: -2005530455
+      Data1: -813315946
+      Data2: 1188898921
+      Data3: 2048412571
+      Data4: 895592109
     Path: event:/Resmungo
   Event: 
   EventPlayTrigger: 11
@@ -34597,7 +34597,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2382459062695872316}
   - component: {fileID: 2382459062695872317}
-  - component: {fileID: 2382459062695872320}
   m_Layer: 5
   m_Name: SliderVolume
   m_TagString: Untagged
@@ -34605,19 +34604,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2382459062695872320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2382459062695872319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ad525d4422551342aa15908ef3b4cb4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  volumeSlider: {fileID: 2382459062695872317}
 --- !u!1 &2382459062928755361
 GameObject:
   m_ObjectHideFlags: 0
@@ -35432,7 +35418,7 @@ RectTransform:
   - {fileID: 213986130}
   - {fileID: 2114314749}
   m_Father: {fileID: 18898575}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -38976,7 +38962,7 @@ RectTransform:
   - {fileID: 96693765}
   - {fileID: 226421907}
   m_Father: {fileID: 18898575}
-  m_RootOrder: 1
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}

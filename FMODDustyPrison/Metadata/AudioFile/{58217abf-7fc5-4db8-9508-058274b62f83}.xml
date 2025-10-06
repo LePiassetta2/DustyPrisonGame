@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{8a403dc6-5de7-4890-99c7-28e88b2ce94c}">
+	<object class="AudioFile" id="{58217abf-7fc5-4db8-9508-058274b62f83}">
 		<property name="assetPath">
-			<value>Clickbutton.wav</value>
+			<value>Click.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>96</value>
