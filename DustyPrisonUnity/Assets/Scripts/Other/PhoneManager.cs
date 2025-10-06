@@ -95,7 +95,7 @@ public class PhoneManager : MonoBehaviour
 
             if (celularAtivo)
             {
-                Cursor.lockState = CursorLockMode.None;
+                Look.UnLockCursor();
                 cellphone.SetActive(true);
                 look.enabled = false;
                 

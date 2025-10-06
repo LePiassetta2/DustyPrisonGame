@@ -11,6 +11,7 @@ public class Bar : MonoBehaviour
     public int time;
     int counterForRun = 1;
     int limit = 1;
+    public static bool seco = false;
     void Start()
     {
       
@@ -35,7 +36,9 @@ public class Bar : MonoBehaviour
             ColliderCheckForIcons.isWet = !ColliderCheckForIcons.isWet;
             progressBar.SetActive(false);
             dryIcon.SetActive(true);
-            
+            seco = true;
         });
     }
+
+
 }

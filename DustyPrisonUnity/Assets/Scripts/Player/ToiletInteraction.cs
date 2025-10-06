@@ -13,7 +13,7 @@ public class ToiletInteraction : MonoBehaviour
     private bool quebrado = false;
     public int canBrakeWithBar = 1;
 
-    /*private void OnCollisionEnter(Collision collision)
+    private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Toilet") && !quebrado)
         {
@@ -30,11 +30,11 @@ public class ToiletInteraction : MonoBehaviour
             }
         }
        
-    }*/
+    }
     public void Update()
     {
         
-          handBraking();
+          //handBraking();
           
     }
 
@@ -45,7 +45,7 @@ public class ToiletInteraction : MonoBehaviour
         quebrado = false;
     }
 
-    public void handBraking()
+    /*public void handBraking()
     {
         if (BedBarSwing.brakeToilet && !quebrado && canBrakeWithBar > 0)
         {
@@ -55,12 +55,12 @@ public class ToiletInteraction : MonoBehaviour
 
         timerController.IniciarTimer();
 
-        if (!toiletBreakSound.IsNull)
-            RuntimeManager.PlayOneShot(toiletBreakSound, transform.position);
+        
+        RuntimeManager.PlayOneShot(toiletBreakSound, transform.position);
 
         print("Vaso quebrado com a barra!");
 
         canBrakeWithBar--; // decrementa para limitar
         }
-    }
+    }*/
 }

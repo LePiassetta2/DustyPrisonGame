@@ -721,6 +721,7 @@ GameObject:
   - component: {fileID: 8227999795655371758}
   - component: {fileID: 2935395940897487333}
   - component: {fileID: 7315486320528859289}
+  - component: {fileID: 4057546753288238349}
   m_Layer: 0
   m_Name: RiceBowl
   m_TagString: Plate
@@ -875,3 +876,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7950c8f2ce8641e4499ab78be2f413e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4057546753288238349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7068720854709406592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e42ac855e00d3c4cb2c5e14e49e602b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trituredRice: {fileID: 8562970634850401558, guid: 1143cb8178ebc114db0d9ef2240afc2b, type: 3}

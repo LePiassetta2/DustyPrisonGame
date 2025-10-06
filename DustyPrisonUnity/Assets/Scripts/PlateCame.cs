@@ -16,8 +16,7 @@ public class PlateCame : MonoBehaviour
     void Start()
     {
         // Sorteia um tempo entre 0.1 e 0.2 minutos (convertido para segundos)
-        tempoRestante = Random.Range(0.1f * 60f, 0.1f * 60f);
-        Debug.Log("⏳ Tempo sorteado: " + tempoRestante / 60f + " min");
+        tempoRestante = Random.Range(0.5f * 60f, 1f * 60f);
     }
 
     void Update()
@@ -30,7 +29,6 @@ public class PlateCame : MonoBehaviour
             if (tempoRestante <= 0)
             {
                 triggerAcionado = true;
-                Debug.Log("⏰ Tempo acabou! Instanciando prato...");
 
                 // Instancia o prato com a rotação correta (90° no eixo X)
                 GameObject prato = Instantiate(platePrefab, spawnPoint.position, Quaternion.Euler(-90f, 0f, 0f));
@@ -41,11 +39,11 @@ public class PlateCame : MonoBehaviour
                 if (pratoAnimator != null)
                 {
                     pratoAnimator.SetTrigger(triggerName);
-                    Debug.Log("🎞️ Trigger da animação acionado!");
+                    
                 }
                 else
                 {
-                    Debug.LogWarning("⚠️ Nenhum Animator encontrado no prefab do prato!");
+                    
                 }
             }
         }
@@ -58,7 +56,7 @@ public class PlateCame : MonoBehaviour
                 // Desativa o Animator e o script
                 pratoAnimator.enabled = false;
                 enabled = false;
-                Debug.Log("🎬 Animação finalizada — Animator e script desativados!");
+                
             }
         }
     }

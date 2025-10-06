@@ -234,7 +234,7 @@
                 {
                     "name": "",
                     "id": "32b2ba30-df10-460a-9dad-4f60804d0ba6",
-                    "path": "<Gamepad>/buttonWest",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -301,6 +301,17 @@
                     "name": "",
                     "id": "a1985363-ad18-41c9-aacb-5f33bce66e57",
                     "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ThrowRice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2163a0eb-0eff-4d87-a19d-1f2daf5b7e90",
+                    "path": "<Gamepad>/buttonWest",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

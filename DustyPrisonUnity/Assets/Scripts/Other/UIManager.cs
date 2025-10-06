@@ -20,6 +20,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject dropButton;
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject cellButton;
+    [SerializeField] private GameObject riceButton;
     [SerializeField] private EventReference Music;
 
     private EventInstance musicInstance; // 🔹 Referência da música
@@ -65,6 +66,11 @@ public class UIManager : MonoBehaviour
         if (pickButton != null) pickButton.SetActive(false); 
         if (dropButton != null) dropButton.SetActive(true); 
     }
+    public void ShowRiceButton()
+    {
+        riceButton.SetActive(true);
+    }
+
     public void CenaMenu(string nomeCena)
     {
         SceneManager.LoadScene(nomeCena);

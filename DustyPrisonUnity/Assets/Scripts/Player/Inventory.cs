@@ -20,6 +20,7 @@ public class Inventory : MonoBehaviour
     public static bool isHandingBar = false;
 
     private Animator playerAnimator;
+    public UIManager uiManager;
 
     private void Awake()
     {
@@ -105,6 +106,8 @@ public class Inventory : MonoBehaviour
 
         isHanding = true;
 
+        
+
         // Se for a BedBar, ativa a flag e configura o Animator
         if (prefab == bedBar)
         {
@@ -131,6 +134,11 @@ public class Inventory : MonoBehaviour
             RiceThrower thrower = FindObjectOfType<RiceThrower>();
             if (thrower != null)
                 thrower.SetLighterActive(true);
+        }
+
+        if (prefab.name == "Celular")
+        {
+            uiManager.ShowCellButton();
         }
     }
 }

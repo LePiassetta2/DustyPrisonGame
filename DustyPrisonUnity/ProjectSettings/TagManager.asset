@@ -14,6 +14,7 @@ TagManager:
   - Door
   - Worker
   - DestructibleWall
+  - Rice
   layers:
   - Default
   - TransparentFX

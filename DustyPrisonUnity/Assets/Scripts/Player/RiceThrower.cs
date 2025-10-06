@@ -38,7 +38,7 @@ public class RiceThrower : MonoBehaviour
 
     public void OnThrowRice(InputAction.CallbackContext context)
     {
-        if (context.performed && !isPlaying) 
+        if (context.performed && !isPlaying && TakeRice.takeRice == true) 
         {
             isPlaying = true;
             //isLighterActive = true;

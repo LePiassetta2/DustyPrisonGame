@@ -75,6 +75,7 @@ public class PlayerInteraction : MonoBehaviour
                 );
 
                 uiManager.ShowDropButton();
+                uiManager.ShowEquipButton(true);
             }
         }
     }
@@ -161,6 +162,8 @@ public class PlayerInteraction : MonoBehaviour
             // Só pega se for grabable
             if (interactable != null && interactable.grabable)
             {
+                
+
                 heldObject = currentHit.collider.gameObject;
                 interacting = true;
 
@@ -204,6 +207,7 @@ public class PlayerInteraction : MonoBehaviour
             interacting = false;
 
             uiManager.ShowPickButton();
+            uiManager.ShowEquipButton(false);
         }
     }
 

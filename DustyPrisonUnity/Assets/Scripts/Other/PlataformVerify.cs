@@ -10,10 +10,10 @@ public class PlataformVerify : MonoBehaviour
     {
     #if UNITY_STANDALONE || UNITY_EDITOR
             if (mobileBinds != null)
-            mobileBinds.SetActive(false);
-            Look.LockCursor();
-
-            
+            {
+                // mobileBinds.SetActive(false);
+            //Look.LockCursor();
+            }      
     #elif UNITY_ANDROID || UNITY_IOS
                 mobileBinds.SetActive(true);
                 Look.UnLockCursor();
