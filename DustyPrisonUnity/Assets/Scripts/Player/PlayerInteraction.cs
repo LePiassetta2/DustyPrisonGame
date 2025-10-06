@@ -59,9 +59,9 @@ public class PlayerInteraction : MonoBehaviour
                 Quaternion targetRotation;
                 
                 
-                if (heldObject.CompareTag("Poster"))
+                if (heldObject.CompareTag("Poster") || heldObject.CompareTag("Plate"))
                 {
-                     targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
+                     targetRotation = objectViewer.transform.rotation * Quaternion.Euler(-90, 90, 0);
                 }
                 else
                 {

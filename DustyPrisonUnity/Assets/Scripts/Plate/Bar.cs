@@ -10,6 +10,7 @@ public class Bar : MonoBehaviour
     public GameObject progressBar;
     public int time;
     int counterForRun = 1;
+    int limit = 1;
     void Start()
     {
       
@@ -19,7 +20,7 @@ public class Bar : MonoBehaviour
     // Update is called once per frame
     void Update()
     { 
-        if(ColliderCheckForIcons.canProgress && counterForRun <= 1)
+        if(ColliderCheckForIcons.canProgress && counterForRun <= limit)
         {
             AnimateBar();
             counterForRun++;
