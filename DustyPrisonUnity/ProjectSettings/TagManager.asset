@@ -13,11 +13,12 @@ TagManager:
   - Sun
   - Door
   - Worker
+  - DestructibleWall
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - DestructibleWall
   - Water
   - UI
   - 
