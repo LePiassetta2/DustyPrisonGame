@@ -20,10 +20,4 @@ public class PlataformVerify : MonoBehaviour
             Debug.Log("Celular detectado");
     #endif
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

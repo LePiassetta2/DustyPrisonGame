@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
 {
     public static List<string> haveCellPhone = new List<string>();
     public static UIManager instance;
-    private Look lookScript;
+    public Look lookScript;
     public GameObject greenDot;
     public GameObject whiteDot;
     [SerializeField] private GameObject pickButton;
@@ -65,11 +65,16 @@ public class UIManager : MonoBehaviour
         if (pickButton != null) pickButton.SetActive(false); 
         if (dropButton != null) dropButton.SetActive(true); 
     }
+    public void CenaMenu(string nomeCena)
+    {
+        SceneManager.LoadScene(nomeCena);
+    }
 
     public void TrocarCena(string nomeCena)
     {
         StartCoroutine(TransicaoCena(nomeCena));
     }
+
 
     private IEnumerator TransicaoCena(string nomeCena)
     {
@@ -130,14 +135,24 @@ public class UIManager : MonoBehaviour
 
     public void OnMenuEvent(InputAction.CallbackContext context)
     {
-        bool isActive = menuOptions.activeSelf; // checa se está ativo
-        menuOptions.SetActive(!isActive);   
+        if (!context.performed) return;
 
-        if (lookScript != null)
-    {
+        bool isActive = menuOptions.activeSelf; // checa se está ativo
+        menuOptions.SetActive(!isActive);
+
         // desativa o Look se o menu está ativo agora, ativa se o menu estiver fechado
         lookScript.enabled = !menuOptions.activeSelf;
-    }
+
+        if (menuOptions.activeSelf)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
 
     }
 }
