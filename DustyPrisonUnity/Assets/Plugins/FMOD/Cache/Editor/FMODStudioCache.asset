@@ -177,10 +177,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638952807740895551
+  lastModified: 638953081359388468
   FileSizes:
   - Name: Desktop
-    Value: 1530
+    Value: 1574
   Exists: 1
 --- !u!114 &-2348098947169348220
 MonoBehaviour:
@@ -197,10 +197,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638952807740859989
+  lastModified: 638953081359377377
   FileSizes:
   - Name: Desktop
-    Value: 2462240
+    Value: 2968544
   Exists: 1
 --- !u!114 &-2048017664884858975
 MonoBehaviour:
@@ -344,13 +344,14 @@ MonoBehaviour:
   - {fileID: 873317677168462261}
   - {fileID: -969030317741055028}
   - {fileID: 5579137037816633521}
+  - {fileID: 1991427728602249111}
   EditorParameters: []
   MasterBanks:
   - {fileID: -2348098947169348220}
   StringsBanks:
   - {fileID: -3557414074844772161}
   cacheVersion: 131849
-  cacheTime: 638952807740895551
+  cacheTime: 638953081359388468
   SerializableEventsDict:
   - key: event:/PoliceTalk3
     index: 0
@@ -388,6 +389,8 @@ MonoBehaviour:
     index: 16
   - key: event:/Explosion
     index: 17
+  - key: event:/CutsceneMusic1
+    index: 18
 --- !u!114 &284025096075364515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -442,6 +445,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1060
+--- !u!114 &1991427728602249111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/CutsceneMusic1
+  m_EditorClassIdentifier: 
+  Path: event:/CutsceneMusic1
+  Guid:
+    Data1: -787969784
+    Data2: 1265839874
+    Data3: 435401882
+    Data4: -738659811
+  Banks:
+  - {fileID: -2348098947169348220}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 31866
 --- !u!114 &3968526145439058387
 MonoBehaviour:
   m_ObjectHideFlags: 0
