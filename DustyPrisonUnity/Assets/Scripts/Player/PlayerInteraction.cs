@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using FMODUnity;
 using FMOD.Studio;
 
+
 public class PlayerInteraction : MonoBehaviour
 {
     [SerializeField] private Camera myCam;
@@ -25,6 +26,7 @@ public class PlayerInteraction : MonoBehaviour
     private bool interacting = false;
     private bool celularAtivo;
     public static bool isToiletViewing = false;
+    [SerializeField] private GameObject textBedBar;
 
     private Vector3 origem;
     private Vector3 direcao;
@@ -44,6 +46,8 @@ public class PlayerInteraction : MonoBehaviour
 
         Interact();
 
+        HeldObjectVerify();
+
         if (heldObject != null)
         {
             // Só move se o objeto for grabable
@@ -57,11 +61,11 @@ public class PlayerInteraction : MonoBehaviour
                     Time.deltaTime * moveSpeed
                 );
                 Quaternion targetRotation;
-                
-                
+
+
                 if (heldObject.CompareTag("Poster") || heldObject.CompareTag("Plate"))
                 {
-                     targetRotation = objectViewer.transform.rotation * Quaternion.Euler(-90, 90, 0);
+                    targetRotation = objectViewer.transform.rotation * Quaternion.Euler(-90, 90, 0);
                 }
                 else
                 {
@@ -89,7 +93,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             currentHit = hit;
 
-            if(hit.collider.CompareTag("Toilet"))
+            if (hit.collider.CompareTag("Toilet"))
             {
                 isToiletViewing = true;
             }
@@ -140,7 +144,7 @@ public class PlayerInteraction : MonoBehaviour
                 lastOutline.enabled = false;
                 lastOutline = null;
             }
-            
+
         }
 
         // Atualiza o ponto verde na UI apenas se houver Interactable
@@ -162,7 +166,7 @@ public class PlayerInteraction : MonoBehaviour
             // Só pega se for grabable
             if (interactable != null && interactable.grabable)
             {
-                
+
 
                 heldObject = currentHit.collider.gameObject;
                 interacting = true;
@@ -221,6 +225,24 @@ public class PlayerInteraction : MonoBehaviour
 
             heldObject = null;
             interacting = false;
+        }
+    }
+
+    public void HeldObjectVerify()
+    {
+        if (heldObject == null)
+        {
+            textBedBar.SetActive(false);
+            return;
+        }
+
+        if (heldObject.CompareTag("Metal"))
+        {
+            textBedBar.SetActive(true);
+        }
+        else
+        {
+            textBedBar.SetActive(false);
         }
     }
 
