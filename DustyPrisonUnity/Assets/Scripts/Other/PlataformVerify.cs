@@ -13,7 +13,7 @@ public class PlataformVerify : MonoBehaviour
             mobileBinds.SetActive(false);
             Look.LockCursor();
 
-            Debug.Log("PC detectado → Objeto desativado");
+            
     #elif UNITY_ANDROID || UNITY_IOS
                 mobileBinds.SetActive(true);
                 Look.UnLockCursor();
