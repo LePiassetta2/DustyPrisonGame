@@ -76,7 +76,7 @@
 	</object>
 	<object class="SingleSound" id="{14ce8493-6c53-48a3-b577-d08c8970da9c}">
 		<property name="length">
-			<value>2.9000000000000004</value>
+			<value>1.48</value>
 		</property>
 		<property name="volume">
 			<value>8</value>
@@ -134,7 +134,7 @@
 	</object>
 	<object class="AutomationPoint" id="{d6ac985d-05fd-4e97-a866-2a008a09cd3c}">
 		<property name="position">
-			<value>0.5</value>
+			<value>0.12</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -142,7 +142,7 @@
 	</object>
 	<object class="AutomationPoint" id="{c469cce4-de18-425a-8e9f-54abe9edcb97}">
 		<property name="position">
-			<value>1.4000000000000004</value>
+			<value>1.04</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -153,7 +153,7 @@
 	</object>
 	<object class="AutomationPoint" id="{b12cfc57-a8c7-43fe-bdc4-bfaefda7dd88}">
 		<property name="position">
-			<value>2.9000000000000004</value>
+			<value>1.48</value>
 		</property>
 		<property name="value">
 			<value>0</value>

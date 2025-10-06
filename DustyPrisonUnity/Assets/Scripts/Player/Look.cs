@@ -20,7 +20,7 @@ public class Look : MonoBehaviour
 
     void Start()
     {
-        LockCursor();
+
     }
 
     public void OnLookEvent(InputAction.CallbackContext context)
@@ -43,9 +43,11 @@ public class Look : MonoBehaviour
     public static void LockCursor()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
     public static void UnLockCursor()
     {
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 }

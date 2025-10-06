@@ -130,5 +130,6 @@ public class UIManager : MonoBehaviour
     public void OnMenuEvent(InputAction.CallbackContext context)
     {
         AbrirMenu(menuOptions);
+        Look.UnLockCursor();
     }
 }

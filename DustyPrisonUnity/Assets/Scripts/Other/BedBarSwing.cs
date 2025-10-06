@@ -74,7 +74,7 @@ public class BedBarSwing : MonoBehaviour
     
     }
 
-    // Opcional: mudar o Animator dinamicamente
+    // Opcional 
     public void SetAnimatorReference(Animator animatorRef)
     {
         animator = animatorRef;
