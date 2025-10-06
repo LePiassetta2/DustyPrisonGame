@@ -96,10 +96,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638953418796835788
+  lastModified: 638953375056826499
   FileSizes:
   - Name: Desktop
-    Value: 3647680
+    Value: 3187392
   Exists: 1
 --- !u!114 &-6166211114286245430
 MonoBehaviour:
@@ -128,33 +128,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 783
---- !u!114 &-4855768494466318516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/FinalMusic
-  m_EditorClassIdentifier: 
-  Path: event:/FinalMusic
-  Guid:
-    Data1: 859251295
-    Data2: 1152009610
-    Data3: -212882780
-    Data4: -936520691
-  Banks:
-  - {fileID: -6819236148950024777}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 16500
 --- !u!114 &-3677985930951234657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,7 +245,6 @@ MonoBehaviour:
   - {fileID: 1681660602807938152}
   - {fileID: -6166211114286245430}
   - {fileID: -8458582238103332805}
-  - {fileID: -4855768494466318516}
   - {fileID: -8677118550423525069}
   - {fileID: 3079352922660969646}
   EditorParameters: []
@@ -281,7 +253,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 6773142835171358274}
   cacheVersion: 131849
-  cacheTime: 638953418796860925
+  cacheTime: 638953375056836492
   SerializableEventsDict:
   - key: event:/CutsceneMusic1
     index: 0
@@ -323,12 +295,10 @@ MonoBehaviour:
     index: 18
   - key: event:/Click
     index: 19
-  - key: event:/FinalMusic
-    index: 20
   - key: event:/Resmungo
-    index: 21
+    index: 20
   - key: event:/Phonering
-    index: 22
+    index: 21
 --- !u!114 &604845147711703636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,10 +530,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638953418796860925
+  lastModified: 638953375056836492
   FileSizes:
   - Name: Desktop
-    Value: 1750
+    Value: 1710
   Exists: 1
 --- !u!114 &7045161415312001399
 MonoBehaviour:
