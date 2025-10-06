@@ -15,6 +15,7 @@ TagManager:
   - Worker
   - DestructibleWall
   - Rice
+  - End
   layers:
   - Default
   - TransparentFX

@@ -22,6 +22,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject cellButton;
     [SerializeField] private GameObject riceButton;
     [SerializeField] private EventReference Music;
+    [SerializeField] private EventReference MusicFinal;
 
     private EventInstance musicInstance; // 🔹 Referência da música
 
@@ -34,6 +35,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject imagem1;
     [SerializeField] private GameObject imagem2;
     [SerializeField] private GameObject imagem3;
+    [SerializeField] private GameObject imagem4;
+    [SerializeField] private GameObject imagem5;
+    [SerializeField] private GameObject imagem6;
 
     private void Awake()
     {
@@ -81,6 +85,11 @@ public class UIManager : MonoBehaviour
         StartCoroutine(TransicaoCena(nomeCena));
     }
 
+    public void CutsceneFinal()
+    {
+        StartCoroutine(Final());
+    }
+
 
     private IEnumerator TransicaoCena(string nomeCena)
     {
@@ -116,6 +125,42 @@ public class UIManager : MonoBehaviour
         // Troca de cena no final
         SceneManager.LoadScene(nomeCena);
     }
+
+    private IEnumerator Final()
+    {
+        // Garante que todas começam desativadas
+        if (imagem4 != null) imagem4.SetActive(false);
+        if (imagem5 != null) imagem5.SetActive(false);
+        if (imagem6 != null) imagem6.SetActive(false);
+
+        // 🔹 Criar e tocar a música antes das imagens
+        musicInstance = RuntimeManager.CreateInstance(MusicFinal);
+        musicInstance.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+        musicInstance.start();
+
+        // 1ª imagem
+        if (imagem4 != null) imagem4.SetActive(true);
+        yield return new WaitForSeconds(4f);
+        if (imagem4 != null) imagem4.SetActive(false);
+
+        // 2ª imagem
+        if (imagem5 != null) imagem5.SetActive(true);
+        yield return new WaitForSeconds(4f);
+        if (imagem5 != null) imagem5.SetActive(false);
+
+        // 3ª imagem
+        if (imagem6 != null) imagem6.SetActive(true);
+        yield return new WaitForSeconds(4f);
+        if (imagem6 != null) imagem6.SetActive(false);
+
+        // 🔹 Parar a música antes da troca da cena
+        musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        musicInstance.release();
+
+        // Troca de cena no final
+        SceneManager.LoadScene("StartMenu");
+    }
+
 
     public void Sair()
     {
