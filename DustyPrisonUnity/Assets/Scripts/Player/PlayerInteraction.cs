@@ -56,9 +56,18 @@ public class PlayerInteraction : MonoBehaviour
                     objectViewer.transform.position,
                     Time.deltaTime * moveSpeed
                 );
-
-                // Rotação fixa +90° no eixo Y
-                Quaternion targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
+                Quaternion targetRotation;
+                
+                
+                if (heldObject.CompareTag("Poster"))
+                {
+                     targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
+                }
+                else
+                {
+                    // Rotação normal pros outros objetos
+                    targetRotation = objectViewer.transform.rotation;
+                }
                 heldObject.transform.rotation = Quaternion.Slerp(
                     heldObject.transform.rotation,
                     targetRotation,

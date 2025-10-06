@@ -26,7 +26,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 22000
+  Length: 8000
 --- !u!114 &-6675302994432942943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,10 +150,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638950263355555158
+  lastModified: 638952845287106151
   FileSizes:
   - Name: Desktop
-    Value: 1352
+    Value: 1490
   Exists: 1
 --- !u!114 &-2348098947169348220
 MonoBehaviour:
@@ -170,10 +170,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638950263355534928
+  lastModified: 638952845287096026
   FileSizes:
   - Name: Desktop
-    Value: 2258272
+    Value: 2335744
   Exists: 1
 --- !u!114 &-2048017664884858975
 MonoBehaviour:
@@ -256,6 +256,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2500
+--- !u!114 &-418394537727312398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/DoorOpening2
+  m_EditorClassIdentifier: 
+  Path: event:/DoorOpening2
+  Guid:
+    Data1: 1966110553
+    Data2: 1246597865
+    Data3: -893897282
+    Data4: -2003248861
+  Banks:
+  - {fileID: -2348098947169348220}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1480
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,13 +313,16 @@ MonoBehaviour:
   - {fileID: -7130126109292808919}
   - {fileID: -1244176170021460329}
   - {fileID: 6100337044651855904}
+  - {fileID: -418394537727312398}
+  - {fileID: 2213539821183435759}
+  - {fileID: 7760060706718409234}
   EditorParameters: []
   MasterBanks:
   - {fileID: -2348098947169348220}
   StringsBanks:
   - {fileID: -3557414074844772161}
   cacheVersion: 131849
-  cacheTime: 638950263355555158
+  cacheTime: 638952845287106151
   SerializableEventsDict:
   - key: event:/PoliceTalk3
     index: 0
@@ -322,6 +352,12 @@ MonoBehaviour:
     index: 12
   - key: event:/METALDoorOpening
     index: 13
+  - key: event:/DoorOpening2
+    index: 14
+  - key: event:/Blow
+    index: 15
+  - key: event:/Faucet
+    index: 16
 --- !u!114 &284025096075364515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,6 +385,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 10216
+--- !u!114 &2213539821183435759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Blow
+  m_EditorClassIdentifier: 
+  Path: event:/Blow
+  Guid:
+    Data1: -1898378379
+    Data2: 1324077842
+    Data3: -793375074
+    Data4: -1211367292
+  Banks:
+  - {fileID: -2348098947169348220}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1060
 --- !u!114 &3968526145439058387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -484,3 +547,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 14485
+--- !u!114 &7760060706718409234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Faucet
+  m_EditorClassIdentifier: 
+  Path: event:/Faucet
+  Guid:
+    Data1: 84893693
+    Data2: 1269762452
+    Data3: -1904693587
+    Data4: -1684754070
+  Banks:
+  - {fileID: -2348098947169348220}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 783
