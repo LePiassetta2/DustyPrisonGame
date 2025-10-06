@@ -73,6 +73,8 @@ public class PlayerInteraction : MonoBehaviour
                     targetRotation,
                     Time.deltaTime * rotateSpeed
                 );
+
+                uiManager.ShowDropButton();
             }
         }
     }
@@ -200,6 +202,8 @@ public class PlayerInteraction : MonoBehaviour
 
             heldObject = null;
             interacting = false;
+
+            uiManager.ShowPickButton();
         }
     }
 

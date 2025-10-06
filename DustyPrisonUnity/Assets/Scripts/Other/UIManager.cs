@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
 {
     public static List<string> haveCellPhone = new List<string>();
     public static UIManager instance;
+    private Look lookScript;
     public GameObject greenDot;
     public GameObject whiteDot;
     [SerializeField] private GameObject pickButton;
@@ -92,10 +93,17 @@ public class UIManager : MonoBehaviour
           menu.SetActive(false);
      }
 
-     public void OnMenuEvent(InputAction.CallbackContext context)
+    public void OnMenuEvent(InputAction.CallbackContext context)
     {
-        AbrirMenu(menuOptions);
-        Look.UnLockCursor();
+        bool isActive = menuOptions.activeSelf; // checa se está ativo
+        menuOptions.SetActive(!isActive);   
+
+        if (lookScript != null)
+    {
+        // desativa o Look se o menu está ativo agora, ativa se o menu estiver fechado
+        lookScript.enabled = !menuOptions.activeSelf;
+    }
+
     }
     
 
