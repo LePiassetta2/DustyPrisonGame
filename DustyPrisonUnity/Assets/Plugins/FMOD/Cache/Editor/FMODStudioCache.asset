@@ -96,10 +96,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638953375056826499
+  lastModified: 638953418796835788
   FileSizes:
   - Name: Desktop
-    Value: 3187392
+    Value: 3647680
   Exists: 1
 --- !u!114 &-6166211114286245430
 MonoBehaviour:
@@ -247,13 +247,14 @@ MonoBehaviour:
   - {fileID: -8458582238103332805}
   - {fileID: -8677118550423525069}
   - {fileID: 3079352922660969646}
+  - {fileID: 2454740224121226870}
   EditorParameters: []
   MasterBanks:
   - {fileID: -6819236148950024777}
   StringsBanks:
   - {fileID: 6773142835171358274}
   cacheVersion: 131849
-  cacheTime: 638953375056836492
+  cacheTime: 638953418796860925
   SerializableEventsDict:
   - key: event:/CutsceneMusic1
     index: 0
@@ -299,6 +300,8 @@ MonoBehaviour:
     index: 20
   - key: event:/Phonering
     index: 21
+  - key: event:/FinalMusic
+    index: 22
 --- !u!114 &604845147711703636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,6 +383,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1300
+--- !u!114 &2454740224121226870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FinalMusic
+  m_EditorClassIdentifier: 
+  Path: event:/FinalMusic
+  Guid:
+    Data1: 859251295
+    Data2: 1152009610
+    Data3: -212882780
+    Data4: -936520691
+  Banks:
+  - {fileID: -6819236148950024777}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 16500
 --- !u!114 &3079352922660969646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,10 +560,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638953375056836492
+  lastModified: 638953418796860925
   FileSizes:
   - Name: Desktop
-    Value: 1710
+    Value: 1750
   Exists: 1
 --- !u!114 &7045161415312001399
 MonoBehaviour:
