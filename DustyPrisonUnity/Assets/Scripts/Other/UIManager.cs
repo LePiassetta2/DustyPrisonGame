@@ -22,13 +22,15 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject cellButton;
     [SerializeField] private GameObject riceButton;
     [SerializeField] private GameObject posterButton;
-
     [SerializeField] private GameObject barButton;
     [SerializeField] private GameObject lighetButton;
+
+    [Header("Músicas")]
     [SerializeField] private EventReference Music;
     [SerializeField] private EventReference MusicFinal;
+    [SerializeField] private EventReference StartMenuMusic; // 🔹 Música do menu inicial
 
-    private EventInstance musicInstance; // 🔹 Referência da música
+    private EventInstance musicInstance; // 🔹 Referência da música atual
 
     [Header("Menus")]
     public GameObject menuPrincipal;
@@ -48,49 +50,54 @@ public class UIManager : MonoBehaviour
         instance = this;
     }
 
-    public void SetGreenDot(bool state) 
+    private void Start()
     {
-        greenDot.SetActive(state); 
+        // 🔹 Verifica a cena atual e toca a música do menu, se for o caso
+        string cenaAtual = SceneManager.GetActiveScene().name;
+
+        if (cenaAtual == "StartMenu" && StartMenuMusic.IsNull == false)
+        {
+            musicInstance = RuntimeManager.CreateInstance(StartMenuMusic);
+            musicInstance.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+            musicInstance.start();
+        }
     }
 
-    public void ShowPickButton() 
+    private void OnDestroy()
     {
-        if (pickButton != null) pickButton.SetActive(true); 
-        if (dropButton != null) dropButton.SetActive(false); 
+        // 🔹 Garante que a música atual pare ao destruir o objeto
+        if (musicInstance.isValid())
+        {
+            musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            musicInstance.release();
+        }
     }
 
-    public void ShowEquipButton(bool state) 
-    { 
-        if (equipButton != null) equipButton.SetActive(state); 
-    }
+    // ------------------------------------------------------------------------
+    // BOTÕES DE INTERAÇÃO
+    // ------------------------------------------------------------------------
 
-    public void ShowCellButton() 
-    { 
-        if (cellButton != null) cellButton.SetActive(true); 
+    public void SetGreenDot(bool state) => greenDot.SetActive(state);
+    public void ShowPickButton()
+    {
+        pickButton?.SetActive(true);
+        dropButton?.SetActive(false);
     }
+    public void ShowEquipButton(bool state) => equipButton?.SetActive(state);
+    public void ShowCellButton() => cellButton?.SetActive(true);
+    public void ShowDropButton()
+    {
+        pickButton?.SetActive(false);
+        dropButton?.SetActive(true);
+    }
+    public void ShowRiceButton() => riceButton?.SetActive(true);
+    public void ShowPosterButton() => posterButton?.SetActive(true);
+    public void ShowLighterButton() => lighetButton?.SetActive(true);
+    public void ShowBarButton() => barButton?.SetActive(true);
 
-    public void ShowDropButton() 
-    { 
-        if (pickButton != null) pickButton.SetActive(false); 
-        if (dropButton != null) dropButton.SetActive(true); 
-    }
-    public void ShowRiceButton()
-    {
-        riceButton.SetActive(true);
-    }
-    public void ShowPosterButton()
-    {
-        posterButton.SetActive(true);
-    }
-    public void ShowLighterButton()
-    {
-        lighetButton.SetActive(true);
-    }
-    public void ShowBarButton()
-    {
-        barButton.SetActive(true);
-    }
-
+    // ------------------------------------------------------------------------
+    // TROCA DE CENAS E CUTSCENES
+    // ------------------------------------------------------------------------
 
     public void CenaMenu(string nomeCena)
     {
@@ -99,21 +106,41 @@ public class UIManager : MonoBehaviour
 
     public void TrocarCena(string nomeCena)
     {
+        // 🔹 Para música atual (com fade suave)
+        if (musicInstance.isValid())
+        {
+            musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            musicInstance.release();
+        }
+
         StartCoroutine(TransicaoCena(nomeCena));
     }
 
     public void CutsceneFinal()
     {
+        // 🔹 Para música atual (com fade suave)
+        if (musicInstance.isValid())
+        {
+            musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            musicInstance.release();
+        }
+
         StartCoroutine(Final());
     }
 
-
     private IEnumerator TransicaoCena(string nomeCena)
     {
+        // 🔹 Garante que não haja som tocando antes de iniciar a transição
+        if (musicInstance.isValid())
+        {
+            musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            musicInstance.release();
+        }
+
         // Garante que todas começam desativadas
-        if (imagem1 != null) imagem1.SetActive(false);
-        if (imagem2 != null) imagem2.SetActive(false);
-        if (imagem3 != null) imagem3.SetActive(false);
+        imagem1?.SetActive(false);
+        imagem2?.SetActive(false);
+        imagem3?.SetActive(false);
 
         // 🔹 Criar e tocar a música antes das imagens
         musicInstance = RuntimeManager.CreateInstance(Music);
@@ -121,19 +148,19 @@ public class UIManager : MonoBehaviour
         musicInstance.start();
 
         // 1ª imagem
-        if (imagem1 != null) imagem1.SetActive(true);
+        imagem1?.SetActive(true);
         yield return new WaitForSeconds(4f);
-        if (imagem1 != null) imagem1.SetActive(false);
+        imagem1?.SetActive(false);
 
         // 2ª imagem
-        if (imagem2 != null) imagem2.SetActive(true);
+        imagem2?.SetActive(true);
         yield return new WaitForSeconds(4f);
-        if (imagem2 != null) imagem2.SetActive(false);
+        imagem2?.SetActive(false);
 
         // 3ª imagem
-        if (imagem3 != null) imagem3.SetActive(true);
+        imagem3?.SetActive(true);
         yield return new WaitForSeconds(4f);
-        if (imagem3 != null) imagem3.SetActive(false);
+        imagem3?.SetActive(false);
 
         // 🔹 Parar a música antes da troca da cena
         musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -145,10 +172,17 @@ public class UIManager : MonoBehaviour
 
     private IEnumerator Final()
     {
+        // 🔹 Garante que não haja som tocando antes de iniciar a cutscene final
+        if (musicInstance.isValid())
+        {
+            musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            musicInstance.release();
+        }
+
         // Garante que todas começam desativadas
-        if (imagem4 != null) imagem4.SetActive(false);
-        if (imagem5 != null) imagem5.SetActive(false);
-        if (imagem6 != null) imagem6.SetActive(false);
+        imagem4?.SetActive(false);
+        imagem5?.SetActive(false);
+        imagem6?.SetActive(false);
 
         // 🔹 Criar e tocar a música antes das imagens
         musicInstance = RuntimeManager.CreateInstance(MusicFinal);
@@ -156,19 +190,19 @@ public class UIManager : MonoBehaviour
         musicInstance.start();
 
         // 1ª imagem
-        if (imagem4 != null) imagem4.SetActive(true);
+        imagem4?.SetActive(true);
         yield return new WaitForSeconds(4f);
-        if (imagem4 != null) imagem4.SetActive(false);
+        imagem4?.SetActive(false);
 
         // 2ª imagem
-        if (imagem5 != null) imagem5.SetActive(true);
+        imagem5?.SetActive(true);
         yield return new WaitForSeconds(4f);
-        if (imagem5 != null) imagem5.SetActive(false);
+        imagem5?.SetActive(false);
 
         // 3ª imagem
-        if (imagem6 != null) imagem6.SetActive(true);
+        imagem6?.SetActive(true);
         yield return new WaitForSeconds(4f);
-        if (imagem6 != null) imagem6.SetActive(false);
+        imagem6?.SetActive(false);
 
         // 🔹 Parar a música antes da troca da cena
         musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -178,16 +212,19 @@ public class UIManager : MonoBehaviour
         SceneManager.LoadScene("StartMenu");
     }
 
+    // ------------------------------------------------------------------------
+    // MENU PRINCIPAL
+    // ------------------------------------------------------------------------
 
     public void Sair()
     {
         Debug.Log("jogo fechado");
-        #if UNITY_EDITOR
-            EditorApplication.isPlaying = false; // Para o Play Mode no editor
-        #else
-            Application.Quit(); // Fecha o jogo no build
-        #endif
-     }
+#if UNITY_EDITOR
+        EditorApplication.isPlaying = false; // Para o Play Mode no editor
+#else
+        Application.Quit(); // Fecha o jogo no build
+#endif
+    }
 
     public void AbrirMenu(GameObject menu)
     {
@@ -205,7 +242,7 @@ public class UIManager : MonoBehaviour
     {
         if (!context.performed) return;
 
-        bool isActive = menuOptions.activeSelf; // checa se está ativo
+        bool isActive = menuOptions.activeSelf;
         menuOptions.SetActive(!isActive);
 
         // desativa o Look se o menu está ativo agora, ativa se o menu estiver fechado
@@ -221,6 +258,5 @@ public class UIManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
-
     }
 }

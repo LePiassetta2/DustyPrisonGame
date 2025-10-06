@@ -196,6 +196,10 @@ public class PlayerInteraction : MonoBehaviour
 
         if (heldObject != null)
         {
+            uiManager.ShowPickButton();
+            uiManager.ShowEquipButton(false);
+            
+
             Rigidbody rb = heldObject.GetComponent<Rigidbody>();
             if (rb != null)
             {
@@ -210,8 +214,6 @@ public class PlayerInteraction : MonoBehaviour
             heldObject = null;
             interacting = false;
 
-            uiManager.ShowPickButton();
-            uiManager.ShowEquipButton(false);
         }
     }
 
@@ -225,6 +227,8 @@ public class PlayerInteraction : MonoBehaviour
 
             heldObject = null;
             interacting = false;
+            uiManager.ShowPickButton();
+            uiManager.ShowEquipButton(false);
         }
     }
 

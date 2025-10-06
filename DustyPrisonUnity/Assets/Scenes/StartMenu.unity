@@ -4247,6 +4247,9 @@ MonoBehaviour:
   equipButton: {fileID: 0}
   cellButton: {fileID: 0}
   riceButton: {fileID: 0}
+  posterButton: {fileID: 0}
+  barButton: {fileID: 0}
+  lighetButton: {fileID: 0}
   Music:
     Guid:
       Data1: -787969784
@@ -4261,6 +4264,13 @@ MonoBehaviour:
       Data3: -212882780
       Data4: -936520691
     Path: event:/FinalMusic
+  StartMenuMusic:
+    Guid:
+      Data1: -1837892470
+      Data2: 1199984223
+      Data3: -3732051
+      Data4: -1621901454
+    Path: event:/MEnuTheme
   menuPrincipal: {fileID: 1474411624}
   menuOptions: {fileID: 895989732}
   menuCredits: {fileID: 2120246883}

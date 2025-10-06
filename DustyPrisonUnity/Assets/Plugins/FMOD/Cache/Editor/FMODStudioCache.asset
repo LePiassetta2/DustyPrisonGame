@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9105455665114595415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MEnuTheme
+  m_EditorClassIdentifier: 
+  Path: event:/MEnuTheme
+  Guid:
+    Data1: -1837892470
+    Data2: 1199984223
+    Data3: -3732051
+    Data4: -1621901454
+  Banks:
+  - {fileID: -6819236148950024777}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 172512
 --- !u!114 &-8677118550423525069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96,10 +123,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638953418796835788
+  lastModified: 638953489735658335
   FileSizes:
   - Name: Desktop
-    Value: 3647680
+    Value: 6198720
   Exists: 1
 --- !u!114 &-6166211114286245430
 MonoBehaviour:
@@ -248,13 +275,14 @@ MonoBehaviour:
   - {fileID: -8677118550423525069}
   - {fileID: 3079352922660969646}
   - {fileID: 2454740224121226870}
+  - {fileID: -9105455665114595415}
   EditorParameters: []
   MasterBanks:
   - {fileID: -6819236148950024777}
   StringsBanks:
   - {fileID: 6773142835171358274}
   cacheVersion: 131849
-  cacheTime: 638953418796860925
+  cacheTime: 638953489735673430
   SerializableEventsDict:
   - key: event:/CutsceneMusic1
     index: 0
@@ -302,6 +330,8 @@ MonoBehaviour:
     index: 21
   - key: event:/FinalMusic
     index: 22
+  - key: event:/MEnuTheme
+    index: 23
 --- !u!114 &604845147711703636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,10 +590,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638953418796860925
+  lastModified: 638953489735673430
   FileSizes:
   - Name: Desktop
-    Value: 1750
+    Value: 1800
   Exists: 1
 --- !u!114 &7045161415312001399
 MonoBehaviour:

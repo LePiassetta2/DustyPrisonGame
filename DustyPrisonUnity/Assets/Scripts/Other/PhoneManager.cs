@@ -95,7 +95,11 @@ public class PhoneManager : MonoBehaviour
 
             if (celularAtivo)
             {
-                Look.UnLockCursor();
+                #if UNITY_STANDALONE || UNITY_EDITOR
+                {
+                    Look.UnLockCursor();
+                }
+                #endif
                 cellphone.SetActive(true);
                 look.enabled = false;
                 
@@ -104,7 +108,12 @@ public class PhoneManager : MonoBehaviour
             else
             {
                 look.enabled = true;
-                Cursor.lockState = CursorLockMode.Locked;
+
+                #if UNITY_STANDALONE || UNITY_EDITOR
+                {
+                    Cursor.lockState = CursorLockMode.Locked;
+                }
+                #endif
                 cellphone.SetActive(false);
                 
             }
