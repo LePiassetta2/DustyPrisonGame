@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
+using FMODUnity;
+using FMOD.Studio;
 
 public class UIManager : MonoBehaviour
 {
@@ -18,62 +20,95 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject dropButton;
     [SerializeField] private GameObject equipButton;
     [SerializeField] private GameObject cellButton;
+    [SerializeField] private EventReference Music;
+
+    private EventInstance musicInstance; // 🔹 Referência da música
 
     [Header("Menus")]
-     public GameObject menuPrincipal;
-     public GameObject menuOptions;
-     public GameObject menuCredits;
-    
- 
+    public GameObject menuPrincipal;
+    public GameObject menuOptions;
+    public GameObject menuCredits;
+
+    [Header("Imagens de Transição")]
+    [SerializeField] private GameObject imagem1;
+    [SerializeField] private GameObject imagem2;
+    [SerializeField] private GameObject imagem3;
 
     private void Awake()
     {
         instance = this;
     }
-    void Start()
+
+    public void SetGreenDot(bool state) 
     {
-        //
+        greenDot.SetActive(state); 
     }
 
-    void Update()
+    public void ShowPickButton() 
     {
-        
+        if (pickButton != null) pickButton.SetActive(true); 
+        if (dropButton != null) dropButton.SetActive(false); 
     }
 
-    public void SetGreenDot(bool state)
-    {
-        greenDot.SetActive(state);
-    }
-    
-    public void ShowPickButton()
-    {
-        if (pickButton != null) pickButton.SetActive(true);
-        if (dropButton != null) dropButton.SetActive(false);
+    public void ShowEquipButton(bool state) 
+    { 
+        if (equipButton != null) equipButton.SetActive(state); 
     }
 
-    public void ShowDropButton()
-    {
-        if (pickButton != null) pickButton.SetActive(false);
-        if (dropButton != null) dropButton.SetActive(true);
-    }
-    public void ShowEquipButton(bool state)
-    {
-        if (equipButton != null) equipButton.SetActive(state);
+    public void ShowCellButton() 
+    { 
+        if (cellButton != null) cellButton.SetActive(true); 
     }
 
-    public void ShowCellButton()
-    {
-        if (cellButton != null) cellButton.SetActive(true);
+    public void ShowDropButton() 
+    { 
+        if (pickButton != null) pickButton.SetActive(false); 
+        if (dropButton != null) dropButton.SetActive(true); 
     }
-     public void TrocarCena(string nomeCena)
-     {
-          SceneManager.LoadScene(nomeCena);
-     }
-     
-     public void Sair()
-     {
-          Debug.Log("jogo fechado");
-        
+
+    public void TrocarCena(string nomeCena)
+    {
+        StartCoroutine(TransicaoCena(nomeCena));
+    }
+
+    private IEnumerator TransicaoCena(string nomeCena)
+    {
+        // Garante que todas começam desativadas
+        if (imagem1 != null) imagem1.SetActive(false);
+        if (imagem2 != null) imagem2.SetActive(false);
+        if (imagem3 != null) imagem3.SetActive(false);
+
+        // 🔹 Criar e tocar a música antes das imagens
+        musicInstance = RuntimeManager.CreateInstance(Music);
+        musicInstance.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+        musicInstance.start();
+
+        // 1ª imagem
+        if (imagem1 != null) imagem1.SetActive(true);
+        yield return new WaitForSeconds(4f);
+        if (imagem1 != null) imagem1.SetActive(false);
+
+        // 2ª imagem
+        if (imagem2 != null) imagem2.SetActive(true);
+        yield return new WaitForSeconds(4f);
+        if (imagem2 != null) imagem2.SetActive(false);
+
+        // 3ª imagem
+        if (imagem3 != null) imagem3.SetActive(true);
+        yield return new WaitForSeconds(4f);
+        if (imagem3 != null) imagem3.SetActive(false);
+
+        // 🔹 Parar a música antes da troca da cena
+        musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        musicInstance.release();
+
+        // Troca de cena no final
+        SceneManager.LoadScene(nomeCena);
+    }
+
+    public void Sair()
+    {
+        Debug.Log("jogo fechado");
         #if UNITY_EDITOR
             EditorApplication.isPlaying = false; // Para o Play Mode no editor
         #else
@@ -81,17 +116,17 @@ public class UIManager : MonoBehaviour
         #endif
      }
 
-     public void AbrirMenu(GameObject menu)
-     {
-          if (menu != null)
-          menu.SetActive(true);
-     }
+    public void AbrirMenu(GameObject menu)
+    {
+        if (menu != null)
+            menu.SetActive(true);
+    }
 
-     public void FecharMenu(GameObject menu)
-     {
-          if (menu != null)
-          menu.SetActive(false);
-     }
+    public void FecharMenu(GameObject menu)
+    {
+        if (menu != null)
+            menu.SetActive(false);
+    }
 
     public void OnMenuEvent(InputAction.CallbackContext context)
     {
@@ -105,6 +140,4 @@ public class UIManager : MonoBehaviour
     }
 
     }
-    
-
 }

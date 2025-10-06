@@ -16,7 +16,7 @@ public class PlateCame : MonoBehaviour
     void Start()
     {
         // Sorteia um tempo entre 0.1 e 0.2 minutos (convertido para segundos)
-        tempoRestante = Random.Range(0.1f * 60f, 0.2f * 60f);
+        tempoRestante = Random.Range(0.1f * 60f, 0.1f * 60f);
         Debug.Log("⏳ Tempo sorteado: " + tempoRestante / 60f + " min");
     }
 
