@@ -517,7 +517,7 @@ MonoBehaviour:
   bar: {fileID: 5950542524599496804}
   dryIcon: {fileID: 6126696267597019061}
   progressBar: {fileID: 5950542525077210005}
-  time: 60
+  time: 30
 --- !u!1 &5950542525077210005
 GameObject:
   m_ObjectHideFlags: 0

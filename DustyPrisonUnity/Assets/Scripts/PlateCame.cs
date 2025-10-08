@@ -8,6 +8,7 @@ public class PlateCame : MonoBehaviour
     [SerializeField] private GameObject platePrefab;  // Prefab do prato
     [SerializeField] private Transform spawnPoint;    // Posição onde o prato será instanciado
     [SerializeField] private string triggerName = "DeuTempo";
+    [SerializeField] private GameObject textInteract;
 
     private float tempoRestante;
     private bool triggerAcionado = false;
@@ -16,7 +17,7 @@ public class PlateCame : MonoBehaviour
     void Start()
     {
         // Sorteia um tempo entre 0.1 e 0.2 minutos (convertido para segundos)
-        tempoRestante = Random.Range(0.5f * 60f, 1f * 60f);
+        tempoRestante = Random.Range(0.1f * 60f, 0.2f * 60f);
     }
 
     void Update()
@@ -54,6 +55,12 @@ public class PlateCame : MonoBehaviour
             if (stateInfo.normalizedTime >= 1f && !pratoAnimator.IsInTransition(0))
             {
                 // Desativa o Animator e o script
+                if(textInteract != null)
+                {
+                    textInteract.SetActive(true);
+                }
+                else textInteract.SetActive(false);
+                
                 pratoAnimator.enabled = false;
                 enabled = false;
                 

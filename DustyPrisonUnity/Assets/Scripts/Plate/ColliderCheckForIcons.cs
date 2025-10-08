@@ -9,26 +9,6 @@ public class ColliderCheckForIcons : MonoBehaviour
     public static bool canProgress = false;
     public static bool isWet = true;
 
-
-
-    void Start()
-    {
-       
-        
-    }
-    void wetCheck()
-    {
-
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    
-
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player") && canProgress && isWet == true)

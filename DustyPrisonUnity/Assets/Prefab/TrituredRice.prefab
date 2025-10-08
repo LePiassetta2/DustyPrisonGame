@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 4781108067474905533}
   - component: {fileID: 7413864512912366968}
   - component: {fileID: 4355107595515793267}
+  - component: {fileID: 3084192742147926288}
   m_Layer: 2
   m_Name: TrituredRice
   m_TagString: Plate
@@ -212,3 +213,17 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.029176593, y: 0.02917659, z: 0.014868498}
   m_Center: {x: 0, y: 5.278794e-17, z: 0.007429241}
+--- !u!114 &3084192742147926288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562970634850401558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 329a2c8af79687144bf2ee89ec146798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isMoving: 0
+  grabable: 0

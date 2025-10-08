@@ -27,6 +27,7 @@ public class PlayerInteraction : MonoBehaviour
     private bool celularAtivo;
     public static bool isToiletViewing = false;
     [SerializeField] private GameObject textBedBar;
+    [SerializeField] private GameObject textComida;
 
     private Vector3 origem;
     private Vector3 direcao;
@@ -63,9 +64,13 @@ public class PlayerInteraction : MonoBehaviour
                 Quaternion targetRotation;
 
 
-                if (heldObject.CompareTag("Poster") || heldObject.CompareTag("Plate"))
+                if ( heldObject.CompareTag("Plate"))
                 {
+                    textComida.SetActive(false);
                     targetRotation = objectViewer.transform.rotation * Quaternion.Euler(-90, 90, 0);
+                }else if (heldObject.CompareTag("Poster") )
+                {
+                    targetRotation = objectViewer.transform.rotation * Quaternion.Euler(0, 90, 0);
                 }
                 else
                 {

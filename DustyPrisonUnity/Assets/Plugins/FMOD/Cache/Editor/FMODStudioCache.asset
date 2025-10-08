@@ -1,32 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-9105455665114595415
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/MEnuTheme
-  m_EditorClassIdentifier: 
-  Path: event:/MEnuTheme
-  Guid:
-    Data1: -1837892470
-    Data2: 1199984223
-    Data3: -3732051
-    Data4: -1621901454
-  Banks:
-  - {fileID: -6819236148950024777}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 172512
 --- !u!114 &-8677118550423525069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54,33 +27,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 3050
---- !u!114 &-8458582238103332805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Click
-  m_EditorClassIdentifier: 
-  Path: event:/Click
-  Guid:
-    Data1: 254393416
-    Data2: 1086456055
-    Data3: 1988661433
-    Data4: -246189809
-  Banks:
-  - {fileID: -6819236148950024777}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 47
 --- !u!114 &-8123630009274017027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,7 +69,7 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638953489735658335
+  lastModified: 638954720323218242
   FileSizes:
   - Name: Desktop
     Value: 6198720
@@ -236,6 +182,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 31866
+--- !u!114 &-1431676049186641565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Phonering
+  m_EditorClassIdentifier: 
+  Path: event:/Phonering
+  Guid:
+    Data1: 1402146283
+    Data2: 1260358465
+    Data3: 799716006
+    Data4: -421366954
+  Banks:
+  - {fileID: -6819236148950024777}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3400
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,18 +244,18 @@ MonoBehaviour:
   - {fileID: 5807522229645857175}
   - {fileID: 1681660602807938152}
   - {fileID: -6166211114286245430}
-  - {fileID: -8458582238103332805}
   - {fileID: -8677118550423525069}
-  - {fileID: 3079352922660969646}
-  - {fileID: 2454740224121226870}
-  - {fileID: -9105455665114595415}
+  - {fileID: 5517663850379909676}
+  - {fileID: 1381942275813146484}
+  - {fileID: 6202817779838491838}
+  - {fileID: -1431676049186641565}
   EditorParameters: []
   MasterBanks:
   - {fileID: -6819236148950024777}
   StringsBanks:
   - {fileID: 6773142835171358274}
   cacheVersion: 131849
-  cacheTime: 638953489735673430
+  cacheTime: 638954720323228490
   SerializableEventsDict:
   - key: event:/CutsceneMusic1
     index: 0
@@ -322,15 +295,15 @@ MonoBehaviour:
     index: 17
   - key: event:/Faucet
     index: 18
-  - key: event:/Click
-    index: 19
   - key: event:/Resmungo
+    index: 19
+  - key: event:/Click
     index: 20
-  - key: event:/Phonering
-    index: 21
   - key: event:/FinalMusic
-    index: 22
+    index: 21
   - key: event:/MEnuTheme
+    index: 22
+  - key: event:/Phonering
     index: 23
 --- !u!114 &604845147711703636
 MonoBehaviour:
@@ -386,6 +359,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1000
+--- !u!114 &1381942275813146484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FinalMusic
+  m_EditorClassIdentifier: 
+  Path: event:/FinalMusic
+  Guid:
+    Data1: 859251295
+    Data2: 1152009610
+    Data3: -212882780
+    Data4: -936520691
+  Banks:
+  - {fileID: -6819236148950024777}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 16500
 --- !u!114 &1681660602807938152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,60 +413,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1300
---- !u!114 &2454740224121226870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/FinalMusic
-  m_EditorClassIdentifier: 
-  Path: event:/FinalMusic
-  Guid:
-    Data1: 859251295
-    Data2: 1152009610
-    Data3: -212882780
-    Data4: -936520691
-  Banks:
-  - {fileID: -6819236148950024777}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 16500
---- !u!114 &3079352922660969646
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Phonering
-  m_EditorClassIdentifier: 
-  Path: event:/Phonering
-  Guid:
-    Data1: 1402146283
-    Data2: 1260358465
-    Data3: 799716006
-    Data4: -421366954
-  Banks:
-  - {fileID: -6819236148950024777}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3400
 --- !u!114 &4229460430826600930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548,6 +494,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2500
+--- !u!114 &5517663850379909676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Click
+  m_EditorClassIdentifier: 
+  Path: event:/Click
+  Guid:
+    Data1: 254393416
+    Data2: 1086456055
+    Data3: 1988661433
+    Data4: -246189809
+  Banks:
+  - {fileID: -6819236148950024777}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 47
 --- !u!114 &5807522229645857175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -575,6 +548,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 500
+--- !u!114 &6202817779838491838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MEnuTheme
+  m_EditorClassIdentifier: 
+  Path: event:/MEnuTheme
+  Guid:
+    Data1: -1837892470
+    Data2: 1199984223
+    Data3: -3732051
+    Data4: -1621901454
+  Banks:
+  - {fileID: -6819236148950024777}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 172512
 --- !u!114 &6773142835171358274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,7 +590,7 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638953489735673430
+  lastModified: 638954720323228490
   FileSizes:
   - Name: Desktop
     Value: 1800

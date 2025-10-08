@@ -10,6 +10,7 @@ public class TakeRice : MonoBehaviour
     [SerializeField] private float distancia = 5f;
     public static bool takeRice = false;
     public UIManager uiManager;
+    
 
     void Start()
     {
@@ -22,6 +23,8 @@ public class TakeRice : MonoBehaviour
     {
         if (!context.performed)
             return;
+            Debug.Log("OnRiceEvent chamado");
+            
 
         RaycastHit hit;
         Vector3 origem = myCam.transform.position;
@@ -34,6 +37,8 @@ public class TakeRice : MonoBehaviour
             // Só pega objetos com a tag "Rice"
             if (objetoAtingido.CompareTag("Rice"))
             {
+                // Destroi o arroz original
+                Destroy(objetoAtingido);
                 Vector3 posicao = objetoAtingido.transform.position;
 
                 // Destroi o arroz original
