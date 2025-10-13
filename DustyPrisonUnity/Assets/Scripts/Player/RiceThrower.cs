@@ -1,4 +1,4 @@
-using UnityEngine;
+ using UnityEngine;
 using UnityEngine.InputSystem;
 using FMODUnity;
 using System.Collections;
@@ -12,6 +12,7 @@ public class RiceThrower : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private EventReference flourSound;
     [SerializeField] private EventReference explosionSound;
+    [SerializeField] private EventReference sirenSound;
     
     [Header("Settings")]
     [SerializeField] private Camera playerCamera;
@@ -104,7 +105,11 @@ public class RiceThrower : MonoBehaviour
         explosionEffect.Play();
 
         if (!explosionSound.IsNull)
+        {
             RuntimeManager.PlayOneShot(explosionSound, explosionPosition);
+            RuntimeManager.PlayOneShot(sirenSound, transform.position);
+        }
+            
 
         DetectAndReplaceWalls(explosionPosition);
     }

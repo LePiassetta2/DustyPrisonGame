@@ -29,14 +29,17 @@ public class TimerController : MonoBehaviour
         // PRIMEIRO TIMER: chegada do encanador
         yield return StartCoroutine(ExecutarTimer("O ENCANADOR VIRÁ EM:"));
         encanador.IdaEncanador();
-        porta.AbrirFecharRapido();
+        porta.Abrir();
+        porta.Fechar();
+        
 
         yield return new WaitForSeconds(2f);
 
         // SEGUNDO TIMER: conserto
         yield return StartCoroutine(ExecutarTimer("O ENCANADOR IRÁ EM:"));
         encanador.VoltaEncanador();
-        porta.AbrirFecharRapido();
+        porta.Abrir();
+        porta.Fechar();
         bar.ConsertarToilet();
 
         // libera novamente

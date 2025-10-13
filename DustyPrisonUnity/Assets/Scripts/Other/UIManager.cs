@@ -131,11 +131,11 @@ public class UIManager : MonoBehaviour
     private IEnumerator TransicaoCena(string nomeCena)
     {
         // 🔹 Garante que não haja som tocando antes de iniciar a transição
-        if (musicInstance.isValid())
-        {
+        
+    
             musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             musicInstance.release();
-        }
+        
 
         // Garante que todas começam desativadas
         imagem1?.SetActive(false);
@@ -173,11 +173,10 @@ public class UIManager : MonoBehaviour
     private IEnumerator Final()
     {
         // 🔹 Garante que não haja som tocando antes de iniciar a cutscene final
-        if (musicInstance.isValid())
-        {
+        
             musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             musicInstance.release();
-        }
+        
 
         // Garante que todas começam desativadas
         imagem4?.SetActive(false);

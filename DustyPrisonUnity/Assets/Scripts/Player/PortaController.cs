@@ -27,17 +27,9 @@ public class PortaController : MonoBehaviour
         {
             anim.SetTrigger("Fechar");
             
+            
         }
             
-    }
-
-    public void AbrirFecharRapido()
-    {
-        Abrir();
-        AudioPorta();
-        Fechar();
-        AudioPorta();
-        
     }
     public void AudioPorta()
     {
