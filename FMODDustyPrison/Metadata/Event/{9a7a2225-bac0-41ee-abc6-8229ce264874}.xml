@@ -64,6 +64,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{6aeb08fe-61c1-475a-8c79-aef8b9c6170b}">
+		<property name="volume">
+			<value>-26</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{707d4878-3ea0-41f7-ad33-c72468f5c6ec}</destination>
 		</relationship>
@@ -76,10 +79,10 @@
 	</object>
 	<object class="SingleSound" id="{4e4894eb-83a8-4b9a-a975-904648aa487c}">
 		<property name="length">
-			<value>4.6103873361485839</value>
+			<value>3.1672292483479647</value>
 		</property>
 		<property name="pitch">
-			<value>6.5</value>
+			<value>13</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{56fa24a9-6799-424f-ac28-021638034c85}</destination>

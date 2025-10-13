@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     public CharacterController controller;
     public float speed = 12f;
     public float gravity = -9.81f;
+    public GameObject Footstep;
 
     private float horizontalInput;
     private float verticalInput;
@@ -35,5 +36,14 @@ public class PlayerMovement : MonoBehaviour
         horizontalInput = input.x;
         verticalInput = input.y;
 
-    }
+        if (context.performed && input != Vector2.zero)
+        {
+            Footstep.SetActive(true);
+        }
+        else if (context.canceled || input == Vector2.zero)
+        {
+            Footstep.SetActive(false);
+        }
+}
+
 }

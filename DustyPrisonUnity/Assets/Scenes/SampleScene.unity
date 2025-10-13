@@ -257,6 +257,7 @@ GameObject:
   - component: {fileID: 18898572}
   - component: {fileID: 18898576}
   - component: {fileID: 18898577}
+  - component: {fileID: 18898578}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -423,6 +424,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mobileBinds: {fileID: 539724004}
+--- !u!114 &18898578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18898571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 254393416
+      Data2: 1086456055
+      Data3: 1988661433
+      Data4: -246189809
+    Path: event:/Click
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &29152117
 GameObject:
   m_ObjectHideFlags: 0
@@ -1885,6 +1917,7 @@ GameObject:
   - component: {fileID: 213986133}
   - component: {fileID: 213986132}
   - component: {fileID: 213986131}
+  - component: {fileID: 213986134}
   m_Layer: 5
   m_Name: FecharButton
   m_TagString: Untagged
@@ -1906,7 +1939,7 @@ RectTransform:
   m_Children:
   - {fileID: 151702336}
   m_Father: {fileID: 2382459063952838499}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -1957,6 +1990,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 18898578}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 2382459063952838498}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -2019,6 +2064,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 213986129}
   m_CullTransparentMesh: 1
+--- !u!114 &213986134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 213986129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 254393416
+      Data2: 1086456055
+      Data3: 1988661433
+      Data4: -246189809
+    Path: event:/Click
+  Event: 
+  EventPlayTrigger: 15
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &214080780
 GameObject:
   m_ObjectHideFlags: 0
@@ -2050,6 +2126,7 @@ Transform:
   - {fileID: 963194228}
   - {fileID: 960045850}
   - {fileID: 509296145}
+  - {fileID: 284391261}
   m_Father: {fileID: 1836087153}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2823,6 +2900,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 275709494}
   m_CullTransparentMesh: 1
+--- !u!1 &284391260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 284391261}
+  - component: {fileID: 284391262}
+  m_Layer: 0
+  m_Name: FootStep
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &284391261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284391260}
+  m_LocalRotation: {x: -0, y: -0.04832621, z: -0, w: 0.9988316}
+  m_LocalPosition: {x: 0, y: -1.1952155, z: 0}
+  m_LocalScale: {x: 1, y: 0.6016993, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 214080781}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &284391262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284391260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1703271899
+      Data2: 1106164416
+      Data3: 696436395
+      Data4: 1950885582
+    Path: event:/Footsteps2
+  Event: 
+  EventPlayTrigger: 11
+  EventStopTrigger: 12
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &284410663
 GameObject:
   m_ObjectHideFlags: 0
@@ -3849,7 +3989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1115478e2795da34d9a1ddf75415089f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.7789183
+      value: -3.693
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1115478e2795da34d9a1ddf75415089f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3857,7 +3997,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1115478e2795da34d9a1ddf75415089f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.15355
+      value: -9.984
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1115478e2795da34d9a1ddf75415089f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20283,12 +20423,12 @@ RectTransform:
   - {fileID: 340787290}
   - {fileID: 1355123662}
   - {fileID: 1814588941}
-  m_Father: {fileID: 2382459063265615670}
-  m_RootOrder: 0
+  m_Father: {fileID: 2382459063952838499}
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -284, y: 463}
+  m_AnchoredPosition: {x: -1.0000305, y: -9.407166}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1321082964
@@ -20697,6 +20837,7 @@ GameObject:
   - component: {fileID: 1355123665}
   - component: {fileID: 1355123664}
   - component: {fileID: 1355123663}
+  - component: {fileID: 1355123666}
   m_Layer: 5
   m_Name: "N\xC3O"
   m_TagString: Untagged
@@ -20770,6 +20911,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 18898578}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1307854949}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -20820,6 +20973,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1355123661}
   m_CullTransparentMesh: 1
+--- !u!114 &1355123666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 254393416
+      Data2: 1086456055
+      Data3: 1988661433
+      Data4: -246189809
+    Path: event:/Click
+  Event: 
+  EventPlayTrigger: 15
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1368486693
 GameObject:
   m_ObjectHideFlags: 0
@@ -26270,6 +26454,7 @@ GameObject:
   - component: {fileID: 1814588944}
   - component: {fileID: 1814588943}
   - component: {fileID: 1814588942}
+  - component: {fileID: 1814588945}
   m_Layer: 5
   m_Name: SIM
   m_TagString: Untagged
@@ -26342,6 +26527,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 18898578}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 18898576}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: CenaMenu
@@ -26352,18 +26549,6 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: StartMenu
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1814588943
@@ -26404,6 +26589,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814588940}
   m_CullTransparentMesh: 1
+--- !u!114 &1814588945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814588940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 254393416
+      Data2: 1086456055
+      Data3: 1988661433
+      Data4: -246189809
+    Path: event:/Click
+  Event: 
+  EventPlayTrigger: 15
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1822565062
 GameObject:
   m_ObjectHideFlags: 0
@@ -26828,6 +27044,7 @@ MonoBehaviour:
   controller: {fileID: 1836087156}
   speed: 5
   gravity: -9.81
+  Footstep: {fileID: 284391260}
 --- !u!114 &1836087155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31990,7 +32207,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 919132148474156937}
   m_LocalRotation: {x: 0.5, y: 0.49999997, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: -3.1094933, y: -5.56, z: -16.78}
+  m_LocalPosition: {x: -3.1094933, y: -5.56, z: -16.67}
   m_LocalScale: {x: 18.023438, y: 461.3294, z: 307.93927}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -35883,10 +36100,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1307854950}
   - {fileID: 2382459063982839501}
   m_Father: {fileID: 2382459063952838499}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -35937,6 +36153,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 18898578}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 1307854949}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -36339,9 +36567,10 @@ RectTransform:
   - {fileID: 2382459063846044559}
   - {fileID: 2382459063843725439}
   - {fileID: 2382459062695872316}
-  - {fileID: 2382459063265615670}
   - {fileID: 213986130}
+  - {fileID: 2382459063265615670}
   - {fileID: 2114314749}
+  - {fileID: 1307854950}
   m_Father: {fileID: 18898575}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -36480,7 +36709,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2382459063265615670}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -46923,11 +47152,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 1303874638
-      Data2: 1079156353
-      Data3: -1124645503
-      Data4: -1719309618
-    Path: event:/Calling
+      Data1: 1402146283
+      Data2: 1260358465
+      Data3: 799716006
+      Data4: -421366954
+    Path: event:/Phonering
   Event: 
   EventPlayTrigger: 11
   EventStopTrigger: 12

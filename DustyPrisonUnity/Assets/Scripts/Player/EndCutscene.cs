@@ -24,6 +24,7 @@ public class EndCutscene : MonoBehaviour
 
     if (collision.gameObject.CompareTag("Player"))
     {
+        Look.UnLockCursor();
         if (ui == null)
         {
             ui = FindObjectOfType<UIManager>();
