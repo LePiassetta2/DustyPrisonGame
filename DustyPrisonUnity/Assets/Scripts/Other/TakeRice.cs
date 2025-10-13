@@ -6,7 +6,6 @@ using UnityEngine.InputSystem;
 public class TakeRice : MonoBehaviour
 {
     [SerializeField] private Camera myCam;
-    [SerializeField] private GameObject emptyBowl;
     [SerializeField] private float distancia = 5f;
     public static bool takeRice = false;
     public UIManager uiManager;
@@ -46,13 +45,10 @@ public class TakeRice : MonoBehaviour
                 Destroy(objetoAtingido);
 
                 // Instancia a tigela em pé com rotação fixa
-                if (emptyBowl != null)
-                {
-                    Quaternion rotacaoFixa = Quaternion.Euler(0f, 0f, 0f);
-                    Instantiate(emptyBowl, posicao, rotacaoFixa);
+               
                     takeRice = true;
                     uiManager.ShowRiceButton();
-                }
+                
             }
         }
     }
