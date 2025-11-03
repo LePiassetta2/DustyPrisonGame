@@ -101,33 +101,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 783
---- !u!114 &-5823220756217011038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/MEnuTheme
-  m_EditorClassIdentifier: 
-  Path: event:/MEnuTheme
-  Guid:
-    Data1: -1837892470
-    Data2: 1199984223
-    Data3: -3732051
-    Data4: -1621901454
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 172512
 --- !u!114 &-5553512550025166456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,87 +155,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2500
---- !u!114 &-5258955897560738998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Explosion
-  m_EditorClassIdentifier: 
-  Path: event:/Explosion
-  Guid:
-    Data1: -1264867502
-    Data2: 1161391221
-    Data3: -408611431
-    Data4: -973012285
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 10500
---- !u!114 &-3982264517258989554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Phonering
-  m_EditorClassIdentifier: 
-  Path: event:/Phonering
-  Guid:
-    Data1: 1402146283
-    Data2: 1260358465
-    Data3: 799716006
-    Data4: -421366954
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3400
---- !u!114 &-3854274649912128389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/DoorOpening2
-  m_EditorClassIdentifier: 
-  Path: event:/DoorOpening2
-  Guid:
-    Data1: 1966110553
-    Data2: 1246597865
-    Data3: -893897282
-    Data4: -2003248861
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1480
 --- !u!114 &-3677985930951234657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,33 +182,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 10500
---- !u!114 &-3327409393733888116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Blow
-  m_EditorClassIdentifier: 
-  Path: event:/Blow
-  Guid:
-    Data1: -1898378379
-    Data2: 1324077842
-    Data3: -793375074
-    Data4: -1211367292
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1060
 --- !u!114 &-3105632454918773354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,7 +235,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 8000
+  Length: 22000
 --- !u!114 &-2289521351080154181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -506,60 +371,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1000
---- !u!114 &-1205719823565595219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Click
-  m_EditorClassIdentifier: 
-  Path: event:/Click
-  Guid:
-    Data1: 254393416
-    Data2: 1086456055
-    Data3: 1988661433
-    Data4: -246189809
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 47
---- !u!114 &-954466384073123516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Resmungo
-  m_EditorClassIdentifier: 
-  Path: event:/Resmungo
-  Guid:
-    Data1: -813315946
-    Data2: 1188898921
-    Data3: 2048412571
-    Data4: 895592109
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3050
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -576,89 +387,56 @@ MonoBehaviour:
   - {fileID: 6506935304062064908}
   - {fileID: 4428764810785019939}
   EditorEvents:
-  - {fileID: 7510215264664479400}
   - {fileID: -5553512550025166456}
   - {fileID: 2052053086049285963}
   - {fileID: 3321163086031351069}
   - {fileID: 5666004134490769760}
   - {fileID: -2289521351080154181}
-  - {fileID: -1205719823565595219}
   - {fileID: -1325799509821893458}
-  - {fileID: -5258955897560738998}
-  - {fileID: -3854274649912128389}
-  - {fileID: 3467621878579162251}
   - {fileID: 727054752753504031}
   - {fileID: -5460198108133130635}
   - {fileID: 6314979237534225366}
   - {fileID: 5928556379158881994}
-  - {fileID: -3327409393733888116}
   - {fileID: -3105632454918773354}
-  - {fileID: -5823220756217011038}
-  - {fileID: -954466384073123516}
   - {fileID: -2898278598667322379}
   - {fileID: 5296241558942254259}
   - {fileID: 8393568310744689948}
-  - {fileID: -3982264517258989554}
-  - {fileID: 748295074695293109}
-  - {fileID: 6857487971482928370}
   EditorParameters: []
   MasterBanks:
   - {fileID: 4428764810785019939}
   StringsBanks:
   - {fileID: 6506935304062064908}
   cacheVersion: 131849
-  cacheTime: 638959493745324023
+  cacheTime: 638977521064613219
   SerializableEventsDict:
-  - key: event:/CutsceneMusic1
-    index: 0
   - key: event:/PoliceTalk3
-    index: 1
+    index: 0
   - key: event:/RunningAround
-    index: 2
+    index: 1
   - key: event:/Footsteps2
-    index: 3
+    index: 2
   - key: event:/PoliceTalk1
-    index: 4
+    index: 3
   - key: event:/Footsteps1
-    index: 5
-  - key: event:/Click
-    index: 6
+    index: 4
   - key: event:/Switch
-    index: 7
-  - key: event:/Explosion
-    index: 8
-  - key: event:/DoorOpening2
-    index: 9
-  - key: event:/FinalMusic
-    index: 10
+    index: 5
   - key: event:/ToiletBreaking
-    index: 11
+    index: 6
   - key: event:/METALPIPE
-    index: 12
+    index: 7
   - key: event:/AmbientSound
-    index: 13
+    index: 8
   - key: event:/PickingUp
-    index: 14
-  - key: event:/Blow
-    index: 15
+    index: 9
   - key: event:/PoliceTalk2
-    index: 16
-  - key: event:/MEnuTheme
-    index: 17
-  - key: event:/Resmungo
-    index: 18
+    index: 10
   - key: event:/ToiletFlushing
-    index: 19
+    index: 11
   - key: event:/BreakingBar
-    index: 20
+    index: 12
   - key: event:/METALDoorOpening
-    index: 21
-  - key: event:/Phonering
-    index: 22
-  - key: event:/Faucet
-    index: 23
-  - key: event:/SirenAlarm
-    index: 24
+    index: 13
 --- !u!114 &604845147711703636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -740,33 +518,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1000
---- !u!114 &748295074695293109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Faucet
-  m_EditorClassIdentifier: 
-  Path: event:/Faucet
-  Guid:
-    Data1: 84893693
-    Data2: 1269762452
-    Data3: -1904693587
-    Data4: -1684754070
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 783
 --- !u!114 &1381942275813146484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -874,34 +625,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 3167
---- !u!114 &3467621878579162251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/FinalMusic
-  m_EditorClassIdentifier: 
-  Path: event:/FinalMusic
-  Guid:
-    Data1: 859251295
-    Data2: 1152009610
-    Data3: -212882780
-    Data4: -936520691
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 16500
+  Length: 4610
 --- !u!114 &4229460430826600930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -944,10 +668,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638959493745311224
+  lastModified: 638977521064593259
   FileSizes:
   - Name: Desktop
-    Value: 6324576
+    Value: 2258272
   Exists: 1
 --- !u!114 &4468039435717899640
 MonoBehaviour:
@@ -1207,10 +931,10 @@ MonoBehaviour:
   Path: ../FMODDustyPrison/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638959493745324023
+  lastModified: 638977521064613219
   FileSizes:
   - Name: Desktop
-    Value: 1852
+    Value: 1352
   Exists: 1
 --- !u!114 &6773142835171358274
 MonoBehaviour:
@@ -1232,33 +956,6 @@ MonoBehaviour:
   - Name: Desktop
     Value: 1800
   Exists: 1
---- !u!114 &6857487971482928370
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SirenAlarm
-  m_EditorClassIdentifier: 
-  Path: event:/SirenAlarm
-  Guid:
-    Data1: -24449147
-    Data2: 1177620178
-    Data3: 1098701224
-    Data4: -2085604848
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 1
-  Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 21200
 --- !u!114 &7045161415312001399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1367,33 +1064,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 4610
---- !u!114 &7510215264664479400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/CutsceneMusic1
-  m_EditorClassIdentifier: 
-  Path: event:/CutsceneMusic1
-  Guid:
-    Data1: -787969784
-    Data2: 1265839874
-    Data3: 435401882
-    Data4: -738659811
-  Banks:
-  - {fileID: 4428764810785019939}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 31866
 --- !u!114 &8389546239928045517
 MonoBehaviour:
   m_ObjectHideFlags: 0
