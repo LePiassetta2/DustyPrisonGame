@@ -95,10 +95,6 @@ public class UIManager : MonoBehaviour
     public void ShowLighterButton() => lighetButton?.SetActive(true);
     public void ShowBarButton() => barButton?.SetActive(true);
 
-    // ------------------------------------------------------------------------
-    // TROCA DE CENAS E CUTSCENES
-    // ------------------------------------------------------------------------
-
     public void CenaMenu(string nomeCena)
     {
         SceneManager.LoadScene(nomeCena);
